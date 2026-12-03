@@ -398,7 +398,7 @@ function distanceInKilometres(fromLatitude, fromLongitude, toLatitude, toLongitu
   const longitudeDifference = radians(toLongitude - fromLongitude);
   const arc = Math.sin(latitudeDifference / 2) ** 2
     + Math.cos(radians(fromLatitude)) * Math.cos(radians(toLatitude))
-    * Math.sin(longitudeDifference / 2) ** 2;
+- Math.sin(longitudeDifference / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(arc), Math.sqrt(1 - arc));
 }
 
@@ -623,8 +623,8 @@ async function handleRequest(request, response) {
 async function startServer() {
   try {
     database = await openDatabase();
-    server.listen(port, "127.0.0.1", () => {
-      console.log(`PamojaWay is running at http://localhost:${port}`);
+    server.listen(port, "0.0.0.0", () => {
+      console.log(`PamojaWay is running on port ${port}`);
       console.log("MongoDB Atlas is connected. Keep this terminal open while you use the site. Press Ctrl+C to stop it.");
     });
   } catch (error) {
