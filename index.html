@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Find useful local places, services, work and practical guidance with PamojaWay.">
+    <title>PamojaWay — Together, we share a path</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="PamojaWay — Together, we share a path">
+    <meta property="og:description" content="Find useful local places, services, work and practical guidance with PamojaWay.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="PamojaWay home">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <span>PamojaWay</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="#explore">Explore</a>
+          <a href="#nearby">Local services</a>
+          <a href="#work">Find work</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#guidance">Help</a>
+        </nav>
+        <div class="header-actions">
+          <label class="language-select">
+            <span class="visually-hidden">Language</span>
+            <select id="language-select" aria-label="Language"><option value="en">EN</option><option value="sw">SW</option></select>
+          </label>
+          <div class="theme-switch" role="group" aria-label="Appearance mode">
+            <button type="button" data-mode="auto" aria-pressed="true">Auto</button>
+            <button type="button" data-mode="light" aria-pressed="false">Light</button>
+            <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          </div>
+          <button class="sign-in" id="open-profile" type="button">Sign in</button>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">Together, we share a path</p>
+            <h1 id="hero-title">What do you need<br class="desktop-break"> today?</h1>
+            <p class="hero-intro">Find helpful answers, trusted local places, services and opportunities in your community.</p>
+            <form class="search-form" id="search-form" role="search">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <label class="visually-hidden" for="search-input">Search for a place, service or help</label>
+              <input id="search-input" type="search" placeholder="Search for a place, service or help…" autocomplete="off">
+              <button type="submit" class="primary-button">Search</button>
+            </form>
+            <div class="location-row"><p class="location-note" id="location-note"><span aria-hidden="true">⌖</span><span id="location-label">Sample area: Kilimani, Nairobi</span></p><button class="location-button" type="button" id="location-button">Use my location</button></div>
+          </div>
+          <div class="hero-art" role="img" aria-label="A path through a quiet, rolling landscape">
+            <p>A good next step<br>starts close to home.</p>
+            <span class="art-sun"></span><span class="art-hill art-hill-back"></span><span class="art-hill art-hill-front"></span><span class="art-path"></span>
+          </div>
+        </section>
+
+        <section id="reviews" class="content-section reviews-section" aria-labelledby="reviews-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">Real experiences help everyone</p><h2 id="reviews-heading">Community reviews</h2></div>
+          </div>
+          <p class="results-status" id="reviews-status" aria-live="polite">Sign in to share a rating for work you received.</p>
+          <form class="review-form" id="review-form" hidden>
+            <h3>How did the work go?</h3>
+            <div class="review-fields">
+              <label>Who did the work?<input name="provider" required maxlength="100" placeholder="Worker or business name"></label>
+              <label>What kind of work?<input name="service" required maxlength="80" placeholder="e.g. Plumbing, cleaning"></label>
+            </div>
+            <fieldset class="star-rating"><legend>Your rating</legend>
+              <div class="star-buttons" role="group" aria-label="Choose a rating from one to five stars">
+                <button type="button" data-rating="1" aria-label="1 star" aria-pressed="false">★</button><button type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">★</button><button type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">★</button><button type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">★</button><button type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">★</button>
+              </div>
+            </fieldset>
+            <label class="review-comment-label">Your review<textarea name="comment" required maxlength="600" rows="3" placeholder="Share a fair, helpful description of your experience"></textarea></label>
+            <button class="primary-button" type="submit">Post review</button><span class="form-feedback" id="review-feedback" aria-live="polite"></span>
+          </form>
+          <div class="review-list" id="review-list" aria-live="polite"></div>
+          <div class="empty-state" id="reviews-empty" hidden><strong>No reviews yet.</strong><span>When signed-in members share a review, it will appear here on this computer.</span></div>
+        </section>
+
+        <section id="explore" class="content-section" aria-labelledby="category-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">Explore your area</p><h2 id="category-heading">What are you looking for?</h2></div>
+            <button class="text-button" type="button" id="clear-filter">Browse all <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="category-grid" role="group" aria-label="Filter places by category">
+            <button class="category-card" type="button" data-category="Market" aria-pressed="false"><span class="category-icon" aria-hidden="true">⌂</span><span>Market</span></button>
+            <button class="category-card" type="button" data-category="Supermarket" aria-pressed="false"><span class="category-icon" aria-hidden="true">▤</span><span>Supermarket</span></button>
+            <button class="category-card" type="button" data-category="Mechanic" aria-pressed="false"><span class="category-icon" aria-hidden="true">⚙</span><span>Mechanic</span></button>
+            <button class="category-card" type="button" data-category="Cleaner" aria-pressed="false"><span class="category-icon" aria-hidden="true">✦</span><span>House cleaner</span></button>
+            <button class="category-card" type="button" data-category="Clinic" aria-pressed="false"><span class="category-icon" aria-hidden="true">＋</span><span>Clinic</span></button>
+            <button class="category-card" type="button" data-category="Cereal shop" aria-pressed="false"><span class="category-icon" aria-hidden="true">▧</span><span>Cereal shop</span></button>
+            <button class="category-card" type="button" data-category="Church" aria-pressed="false"><span class="category-icon" aria-hidden="true">⌂</span><span>Church</span></button>
+            <button class="category-card" type="button" data-category="Mosque" aria-pressed="false"><span class="category-icon" aria-hidden="true">⌂</span><span>Mosque</span></button>
+            <button class="category-card" type="button" data-category="Government office" aria-pressed="false"><span class="category-icon" aria-hidden="true">▣</span><span>Government office</span></button>
+            <button class="category-card" type="button" data-category="Pharmacy" aria-pressed="false"><span class="category-icon" aria-hidden="true">＋</span><span>Pharmacy</span></button>
+          </div>
+        </section>
+
+        <section id="nearby" class="content-section nearby-section" aria-labelledby="nearby-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">Around Kilimani</p><h2 id="nearby-heading">Places near you</h2></div>
+            <a class="text-button" href="#map">View map <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="results-status" id="results-status" aria-live="polite">Sample places only · Live map results are not connected yet</p>
+          <div class="place-grid" id="place-grid" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden><strong>No matches in the sample list yet.</strong><span>Live nearby place search is not connected yet.</span></div>
+        </section>
+
+        <section id="work" class="content-section work-section" aria-labelledby="work-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">Opportunity in your community</p><h2 id="work-heading">Find work</h2></div>
+            <button class="text-button" id="show-job-form" type="button">Post a job <span aria-hidden="true">＋</span></button>
+          </div>
+          <div class="jobs-member-gate" id="jobs-member-gate">
+            <h3>Join to find or post work</h3>
+            <p>Create a free account or sign in to search openings and post a job. Email alerts for matching jobs are planned for a later version.</p>
+            <div class="jobs-gate-actions"><button class="primary-button" id="jobs-join-button" type="button">Create account</button><button class="text-button" id="jobs-signin-button" type="button">Sign in</button></div>
+          </div>
+          <div id="jobs-member-content" hidden>
+          <p class="results-status" id="jobs-status" aria-live="polite">Local job board · listings are examples until employers post real openings</p>
+          <form class="job-search" id="job-search-form" role="search">
+            <label class="visually-hidden" for="job-query">Job title or keyword</label>
+            <input id="job-query" type="search" placeholder="Job title or keyword, e.g. mechanic" autocomplete="off">
+            <label class="visually-hidden" for="job-area">Town or area</label>
+            <input id="job-area" type="search" placeholder="Town or area, e.g. Nairobi" autocomplete="off">
+            <label class="visually-hidden" for="job-type">Work type</label>
+            <select id="job-type"><option value="">All work types</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Casual">Casual</option><option value="Contract">Contract</option><option value="Apprenticeship">Apprenticeship</option></select>
+            <button class="primary-button" type="submit">Search jobs</button>
+          </form>
+          <div class="job-list" id="job-list" aria-live="polite"></div>
+          <div class="empty-state" id="jobs-empty" hidden><strong>No jobs match those filters yet.</strong><span>Try a different search or invite a local employer to post an opening.</span></div>
+          <form class="job-post-form" id="job-post-form" hidden>
+            <div class="job-form-heading"><div><p class="eyebrow">For local employers</p><h3>Share a job opening</h3></div><button class="text-button" id="hide-job-form" type="button" aria-label="Close job form">Close ×</button></div>
+            <p class="form-note">Add accurate details and a way for applicants to contact you. Do not include private applicant information.</p>
+            <div class="job-form-grid">
+              <label>Job title<input name="title" required maxlength="100" placeholder="e.g. Shop assistant"></label>
+              <label>Business or employer<input name="employer" required maxlength="100" placeholder="Business name"></label>
+              <label>Town or area<input name="location" required maxlength="100" placeholder="e.g. Kilimani, Nairobi"></label>
+              <label>Work type<select name="type" required><option value="">Choose one</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Casual">Casual</option><option value="Contract">Contract</option><option value="Apprenticeship">Apprenticeship</option></select></label>
+              <label>Pay (optional)<input name="pay" maxlength="80" placeholder="e.g. KSh 18,000 per month"></label>
+              <label>How to apply<input name="contact" required maxlength="160" placeholder="Email address or phone number"></label>
+              <label class="job-description-field">Job details<textarea name="description" required maxlength="1200" rows="4" placeholder="Responsibilities, requirements, and how to apply"></textarea></label>
+            </div>
+            <p class="form-note">For this early version, posts are saved on this computer and are not visible to other people online.</p>
+            <button class="primary-button" type="submit">Save job opening</button>
+            <p class="form-feedback" id="job-form-feedback" aria-live="polite"></p>
+          </form>
+          </div>
+        </section>
+
+        <section id="guidance" class="content-section guidance-section" aria-labelledby="guidance-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">A clear next step</p><h2 id="guidance-heading">Need a hand with something?</h2></div>
+          </div>
+          <p class="guidance-intro">Choose a topic to see how PamojaWay can help you get started.</p>
+          <div class="guidance-grid">
+            <details class="guidance-card">
+              <summary><span class="guidance-icon" aria-hidden="true">⌖</span><span><strong>Find a nearby place or service</strong><small>Markets, mechanics, clinics and more</small></span></summary>
+              <div class="guidance-answer"><p>Search for what you need, then share your location for closer results. You can open a result in Google Maps for directions.</p><div class="guidance-actions"><button type="button" data-help-search="mechanic">Find a mechanic</button><button type="button" data-help-search="supermarket">Find a supermarket</button><button type="button" data-help-search="clinic">Find a clinic</button><button type="button" data-help-search="market">Find a market</button></div></div>
+            </details>
+            <details class="guidance-card">
+              <summary><span class="guidance-icon" aria-hidden="true">↗</span><span><strong>Look for work or workers</strong><small>Search openings or share a job</small></span></summary>
+              <div class="guidance-answer"><p>Search openings or share a job. An account is required. Email alerts for suitable matches are planned for a later version.</p><div class="guidance-actions"><button type="button" data-help-jobs="">Browse jobs</button><button type="button" data-help-jobs="mechanic">Look for mechanic work</button><button type="button" data-help-post-job>Post a job</button></div></div>
+            </details>
+            <details class="guidance-card">
+              <summary><span class="guidance-icon" aria-hidden="true">▣</span><span><strong>Find a government office or bursary help</strong><small>Start with a nearby official office</small></span></summary>
+              <div class="guidance-answer"><p>Search for a government office or bursary office near your area. Bursary rules and deadlines depend on your country and local authority, so confirm requirements through the official office or government website.</p><div class="guidance-actions"><button type="button" data-help-search="government office">Find a government office</button><button type="button" data-help-search="bursary office">Find a bursary office</button></div><p class="form-note">PamojaWay does not yet connect to official bursary applications or eligibility records.</p></div>
+            </details>
+            <details class="guidance-card">
+              <summary><span class="guidance-icon" aria-hidden="true">★</span><span><strong>Review work you received</strong><small>Share a rating with the community</small></span></summary>
+              <div class="guidance-answer"><p>Sign in, choose one to five stars, and describe your experience respectfully. Reviews are member-submitted and are not independently verified.</p><div class="guidance-actions"><button type="button" data-help-review>Go to community reviews</button></div></div>
+            </details>
+            <details class="guidance-card">
+              <summary><span class="guidance-icon" aria-hidden="true">☻</span><span><strong>Set up your profile</strong><small>Create an account and add a picture</small></span></summary>
+              <div class="guidance-answer"><p>Your profile lets you sign in and post reviews. Add a display name and a profile picture in your account panel.</p><div class="guidance-actions"><button type="button" data-help-profile>Open my profile</button></div></div>
+            </details>
+            <details class="guidance-card">
+              <summary><span class="guidance-icon" aria-hidden="true">文</span><span><strong>Language and urgent help</strong><small>Know what is connected today</small></span></summary>
+              <div class="guidance-answer"><p>Choose English or Kiswahili from the language menu. For an emergency, contact the emergency services available in your country. PamojaWay does not yet have a verified country-by-country emergency directory.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section class="pathways" aria-label="More ways PamojaWay can help">
+          <a class="pathway-card" href="#guidance"><span class="pathway-symbol" aria-hidden="true">✧</span><span><strong>Need a hand with something?</strong><small>Simple, useful guidance for your next step.</small></span><span class="pathway-arrow" aria-hidden="true">→</span></a>
+          <a class="pathway-card" href="#work"><span class="pathway-symbol" aria-hidden="true">↗</span><span><strong>Looking for work?</strong><small>Discover local jobs and ways to earn.</small></span><span class="pathway-arrow" aria-hidden="true">→</span></a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-main">
+          <div class="footer-identity">
+            <a class="brand footer-brand" href="#home" aria-label="PamojaWay home"><span class="brand-mark" aria-hidden="true"><i></i></span><span>PamojaWay</span></a>
+            <p class="footer-motto">Together, we share a path.</p>
+            <p class="footer-founder">Founded by Prince James</p>
+            <p class="footer-description">A community platform for finding local services, work opportunities, and practical help.</p>
+          </div>
+          <div class="footer-column">
+            <h2>Explore</h2>
+            <a href="#nearby">Places near you</a>
+            <a href="#work">Work opportunities</a>
+            <a href="#reviews">Community reviews</a>
+          </div>
+          <div class="footer-column">
+            <h2>Get support</h2>
+            <a href="#guidance">Help center</a>
+            <button class="footer-link-button" id="footer-profile" type="button">Your profile</button>
+            <a href="#work">For employers</a>
+          </div>
+          <div class="footer-column footer-feedback">
+            <h2>Complaints &amp; feature ideas</h2>
+            <p>Help shape what we build next. Share a complaint, suggestion, or new idea.</p>
+            <a class="footer-email" hidden href="mailto:prinzjames009@gmail.com?subject=PamojaWay%20feedback" aria-label="Email PamojaWay complaints and feature ideas">prinzjames009@gmail.com</a>
+            <a class="footer-feedback-link" hidden href="mailto:prinzjames009@gmail.com?subject=PamojaWay%20feedback">Email us ↗</a>
+            <button class="footer-link-button footer-contact-signin" id="footer-contact-signin" type="button">Sign in to email us</button>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© <span id="footer-year"></span> PamojaWay</span>
+          <span>Local services · Work · Community support</span>
+        </div>
+      </footer>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="mobile-nav-item is-current" href="#home"><span aria-hidden="true">⌂</span>Home</a>
+      <a class="mobile-nav-item" href="#explore"><span aria-hidden="true">⌕</span>Explore</a>
+      <a class="mobile-nav-item" href="#work"><span aria-hidden="true">↗</span>Work</a>
+      <a class="mobile-nav-item" href="#reviews"><span aria-hidden="true">★</span>Reviews</a>
+      <button class="mobile-nav-item" id="mobile-profile" type="button"><span aria-hidden="true">☻</span>Profile</button>
+    </nav>
+    <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
+      <div class="account-panel">
+        <div class="account-heading"><div><p class="eyebrow">Your PamojaWay account</p><h2 id="account-title">Sign in or join</h2></div><button type="button" class="text-button" id="close-account" aria-label="Close profile">Close ×</button></div>
+        <div id="account-guest">
+          <div class="account-tabs" role="tablist" aria-label="Account options"><button type="button" role="tab" id="login-tab" aria-selected="true">Sign in</button><button type="button" role="tab" id="signup-tab" aria-selected="false">Create account</button></div>
+          <section class="member-benefits" id="member-benefits" hidden aria-labelledby="member-benefits-title">
+            <h3 id="member-benefits-title">Join the PamojaWay community</h3>
+            <ul><li>Create a profile with your name and picture</li><li>Rate and review services you have used</li><li>Help neighbors make more informed choices</li></ul>
+            <p>Free to join. In this early version, your account and reviews are saved on this computer.</p>
+          </section>
+          <form class="account-form" id="account-form">
+            <label id="account-name-label" hidden>Your name<input name="name" maxlength="80" autocomplete="name" placeholder="Your name"></label>
+            <label>Email address<input name="email" id="account-email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="email-feedback"><span class="field-feedback" id="email-feedback" aria-live="polite"></span></label>
+            <label>Password<input name="password" id="account-password" type="password" required maxlength="256" autocomplete="current-password" placeholder="Choose your own password"></label>
+            <label id="password-confirm-label" hidden>Confirm password<input name="passwordConfirm" id="account-password-confirm" type="password" maxlength="256" autocomplete="new-password"></label>
+            <div class="password-controls"><button type="button" class="text-button" id="toggle-password" aria-pressed="false">Show password</button><span class="password-guidance" id="password-guidance" hidden>Use 7 or more characters. Spaces are allowed.</span></div>
+            <p class="form-note signup-email-note" id="signup-email-note" hidden></p>
+            <button class="primary-button" id="account-submit" type="submit">Sign in</button>
+            <p class="form-feedback" id="account-feedback" aria-live="polite"></p>
+          </form>
+          <div class="google-signin" id="google-signin"><p class="form-note" id="google-note">Google sign-in becomes available after the Google web sign-in ID is configured.</p><div id="google-button"></div></div>
+          <p class="form-note">This learning version stores accounts on this computer only. Use a unique password, not your Google password.</p>
+        </div>
+        <div id="account-member" hidden>
+          <div class="profile-summary"><img id="profile-avatar" alt="Your profile picture"><div><strong id="profile-name"></strong><span id="profile-email"></span></div></div>
+          <form class="account-form" id="profile-form">
+            <label>Display name<input name="name" required maxlength="80" autocomplete="name"></label>
+            <label>Profile picture<input name="photo" id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <p class="account-saved-note">Your account is saved on this computer. Refreshing won’t sign you out; sessions last up to seven days.</p>
+            <button class="primary-button" type="submit">Save profile</button><p class="form-feedback" id="profile-feedback" aria-live="polite"></p>
+          </form>
+          <button class="text-button logout-button" id="sign-out" type="button">Sign out</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
