@@ -81,7 +81,7 @@
             <button class="primary-button" type="submit">Post review</button><span class="form-feedback" id="review-feedback" aria-live="polite"></span>
           </form>
           <div class="review-list" id="review-list" aria-live="polite"></div>
-          <div class="empty-state" id="reviews-empty" hidden><strong>No reviews yet.</strong><span>When signed-in members share a review, it will appear here on this computer.</span></div>
+          <div class="empty-state" id="reviews-empty" hidden><strong>No reviews yet.</strong><span>When signed-in members share a review, it will appear here.</span></div>
         </section>
 
         <section id="explore" class="content-section" aria-labelledby="category-heading">
@@ -148,7 +148,7 @@
               <label>How to apply<input name="contact" required maxlength="160" placeholder="Email address or phone number"></label>
               <label class="job-description-field">Job details<textarea name="description" required maxlength="1200" rows="4" placeholder="Responsibilities, requirements, and how to apply"></textarea></label>
             </div>
-            <p class="form-note">For this early version, posts are saved on this computer and are not visible to other people online.</p>
+            <p class="form-note">Check job details carefully before posting so community members have clear, accurate information.</p>
             <button class="primary-button" type="submit">Save job opening</button>
             <p class="form-feedback" id="job-form-feedback" aria-live="polite"></p>
           </form>
@@ -244,7 +244,7 @@
           <section class="member-benefits" id="member-benefits" hidden aria-labelledby="member-benefits-title">
             <h3 id="member-benefits-title">Join the PamojaWay community</h3>
             <ul><li>Create a profile with your name and picture</li><li>Rate and review services you have used</li><li>Help neighbors make more informed choices</li></ul>
-            <p>Free to join. In this early version, your account and reviews are saved on this computer.</p>
+            <p>Free to join and share helpful feedback with your community.</p>
           </section>
           <form class="account-form" id="account-form">
             <label id="account-name-label" hidden>Your name<input name="name" maxlength="80" autocomplete="name" placeholder="Your name"></label>
@@ -257,14 +257,14 @@
             <p class="form-feedback" id="account-feedback" aria-live="polite"></p>
           </form>
           <div class="google-signin" id="google-signin"><p class="form-note" id="google-note">Google sign-in becomes available after the Google web sign-in ID is configured.</p><div id="google-button"></div></div>
-          <p class="form-note">This learning version stores accounts on this computer only. Use a unique password, not your Google password.</p>
+          <p class="form-note">Use a strong, unique password for your PamojaWay account rather than reusing your Google password.</p>
         </div>
         <div id="account-member" hidden>
           <div class="profile-summary"><img id="profile-avatar" alt="Your profile picture"><div><strong id="profile-name"></strong><span id="profile-email"></span></div></div>
           <form class="account-form" id="profile-form">
             <label>Display name<input name="name" required maxlength="80" autocomplete="name"></label>
             <label>Profile picture<input name="photo" id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
-            <p class="account-saved-note">Your account is saved on this computer. Refreshing won’t sign you out; sessions last up to seven days.</p>
+            <p class="account-saved-note">Refreshing won’t sign you out; your session stays active for up to seven days.</p>
             <button class="primary-button" type="submit">Save profile</button><p class="form-feedback" id="profile-feedback" aria-live="polite"></p>
           </form>
           <button class="text-button logout-button" id="sign-out" type="button">Sign out</button>

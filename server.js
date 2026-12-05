@@ -633,7 +633,7 @@ async function startServer() {
     database = await openDatabase();
     server.listen(port, "0.0.0.0", () => {
       console.log(`PamojaWay is running on port ${port}`);
-      console.log("MongoDB Atlas is connected. Keep this terminal open while you use the site. Press Ctrl+C to stop it.");
+      console.log("MongoDB Atlas is connected.");
     });
   } catch (error) {
     console.error("PamojaWay could not connect to MongoDB Atlas:", error.message);
