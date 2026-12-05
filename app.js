@@ -1,15 +1,15 @@
-﻿const root = document.documentElement;
+const root = document.documentElement;
 const swahili = {
   "Together, we share a path": "Pamoja, tunashiriki njia",
   "What do you need": "Unahitaji nini",
   "today?": "leo?",
   "Find helpful answers, trusted local places, services and opportunities in your community.": "Pata majibu yenye manufaa, maeneo na huduma za kuaminika, pamoja na fursa katika jamii yako.",
   "Search for a place, service or help": "Tafuta mahali, huduma au msaada",
-  "Search for a place, service or helpΓÇª": "Tafuta mahali, huduma au msaadaΓÇª",
+  "Search for a place, service or help…": "Tafuta mahali, huduma au msaada…",
   "Search": "Tafuta",
   "Nearby": "Karibu",
-  "Map Γåù": "Ramani Γåù",
-  "Loading nearby placesΓÇª": "Inapakia maeneo yaliyo karibuΓÇª",
+  "Map ↗": "Ramani ↗",
+  "Loading nearby places…": "Inapakia maeneo yaliyo karibu…",
   "Searching near your location": "Inatafuta karibu na eneo lako",
   "Add a town or area for closer results": "Ongeza mji au eneo ili kupata matokeo yaliyo karibu zaidi",
   "Google Places found no matches for that search.": "Google Places haikupata matokeo yanayolingana na utafutaji huo.",
@@ -19,15 +19,15 @@ const swahili = {
   "result": "tokeo",
   "results": "matokeo",
   "Allow location to search around you": "Ruhusu matumizi ya eneo ili kutafuta karibu nawe",
-  "Tap ΓÇ£Use my locationΓÇ¥ to find places near you.": "Bonyeza ΓÇ£Tumia eneo languΓÇ¥ ili kutafuta maeneo yaliyo karibu nawe.",
+  "Tap “Use my location” to find places near you.": "Bonyeza “Tumia eneo langu” ili kutafuta maeneo yaliyo karibu nawe.",
   "You can also type a town or area in your search.": "Unaweza pia kuandika jina la mji au eneo kwenye utafutaji.",
   "No sample places match those filters": "Hakuna maeneo ya mfano yanayolingana na vichujio hivyo",
   "The local list does not have that place yet.": "Orodha ya eneo hili bado haina mahali hapo.",
-  "Example places from the local database ┬╖ Live map search is not connected yet": "Maeneo ya mfano kutoka kwenye hifadhidata ┬╖ Utafutaji wa ramani wa moja kwa moja bado haujaunganishwa",
+  "Example places from the local database · Live map search is not connected yet": "Maeneo ya mfano kutoka kwenye hifadhidata · Utafutaji wa ramani wa moja kwa moja bado haujaunganishwa",
   "No matches in the sample list yet.": "Bado hakuna yanayolingana kwenye orodha ya mfano.",
   "Live nearby place search is not connected yet.": "Utafutaji wa maeneo ya karibu wa moja kwa moja bado haujaunganishwa.",
   "sample": "ya mfano",
-  "Searching local job listingsΓÇª": "Inatafuta matangazo ya kazi ya eneo hiliΓÇª",
+  "Searching local job listings…": "Inatafuta matangazo ya kazi ya eneo hili…",
   "job listing": "tangazo la kazi",
   "job listings": "matangazo ya kazi",
   "in your area": "katika eneo lako",
@@ -35,7 +35,7 @@ const swahili = {
   "post": "tangazo",
   "posts": "matangazo",
   "examples are marked": "matangazo ya mfano yametiwa alama",
-  "How to apply Γåù": "Jinsi ya kutuma ombi Γåù",
+  "How to apply ↗": "Jinsi ya kutuma ombi ↗",
   "Location permission was not allowed. You can search by town or area instead.": "Ruhusa ya kutumia eneo haikutolewa. Unaweza kutafuta kwa kutumia jina la mji au eneo.",
   "Your device could not find its location. Try again or search by town.": "Kifaa chako hakikuweza kupata eneo lake. Jaribu tena au tafuta kwa jina la mji.",
   "Location took too long. Try again or search by town.": "Kutafuta eneo kumechukua muda mrefu. Jaribu tena au tafuta kwa jina la mji.",
@@ -43,33 +43,33 @@ const swahili = {
   "This browser cannot share its location. Search by town or area instead.": "Kivinjari hiki hakiwezi kushiriki eneo lako. Tafuta kwa kutumia jina la mji au eneo.",
   "Your location is ready for nearby search": "Eneo lako liko tayari kwa utafutaji wa karibu",
   "Try location again": "Jaribu kutafuta eneo tena",
-  "Finding youΓÇª": "Inatafuta eneo lakoΓÇª",
+  "Finding you…": "Inatafuta eneo lako…",
   "No jobs match those filters yet.": "Bado hakuna kazi zinazolingana na vichujio hivyo.",
   "Try a different search or invite a local employer to post an opening.": "Jaribu utafutaji mwingine au mwalike mwajiri wa eneo hili atangaze nafasi.",
   "The local job board is unavailable.": "Ubao wa kazi wa eneo hili haupatikani.",
   "Could not load job listings.": "Haikuwezekana kupakia matangazo ya kazi.",
   "Check that node server.js is running in the VS Code terminal.": "Hakikisha node server.js inaendelea kwenye terminali ya VS Code.",
-  "Saving this openingΓÇª": "Inahifadhi tangazo hiliΓÇª",
+  "Saving this opening…": "Inahifadhi tangazo hili…",
   "Job opening submitted.": "Tangazo la kazi limewasilishwa.",
   "The local places service is not available.": "Huduma ya kutafuta maeneo ya karibu haipatikani.",
   "The place search could not finish.": "Utafutaji wa maeneo haukukamilika.",
   "The service could not be reached right now.": "Huduma haikuweza kufikiwa kwa sasa.",
   "Check that the VS Code terminal is running node server.js.": "Hakikisha terminali ya VS Code inaendesha node server.js.",
   "Search nearby places": "Tafuta maeneo yaliyo karibu",
-  "Local market ┬╖ Produce and groceries": "Soko la eneo hili ┬╖ Mazao na vyakula",
-  "Mechanic ┬╖ Vehicle service": "Fundi magari ┬╖ Huduma za magari",
-  "Supermarket ┬╖ Groceries": "Duka kuu ┬╖ Bidhaa za vyakula",
-  "Clinic ┬╖ Health services": "Kliniki ┬╖ Huduma za afya",
-  "House cleaner ┬╖ Home services": "Msafishaji wa nyumba ┬╖ Huduma za nyumbani",
+  "Local market · Produce and groceries": "Soko la eneo hili · Mazao na vyakula",
+  "Mechanic · Vehicle service": "Fundi magari · Huduma za magari",
+  "Supermarket · Groceries": "Duka kuu · Bidhaa za vyakula",
+  "Clinic · Health services": "Kliniki · Huduma za afya",
+  "House cleaner · Home services": "Msafishaji wa nyumba · Huduma za nyumbani",
   "Open today": "Wazi leo",
   "km away": "km kutoka hapa",
   "Mobile navigation": "Menyu ya simu",
   "The local reviews service is not available.": "Huduma ya maoni ya eneo hili haipatikani.",
   "Choose a star rating first.": "Chagua ukadiriaji wa nyota kwanza.",
   "Thanks. Your review has been posted.": "Asante. Maoni yako yametumwa.",
-  "Posting your reviewΓÇª": "Inatuma maoni yakoΓÇª",
+  "Posting your review…": "Inatuma maoni yako…",
   "Google sign-in could not load. Check your internet connection.": "Haikuwezekana kupakia huduma ya kuingia kwa Google. Angalia muunganisho wako wa intaneti.",
-  "Checking your Google accountΓÇª": "Inathibitisha akaunti yako ya GoogleΓÇª",
+  "Checking your Google account…": "Inathibitisha akaunti yako ya Google…",
   "Google sign-in setup is not available right now.": "Mipangilio ya kuingia kwa Google haipatikani kwa sasa.",
   "Your review": "Maoni yako",
   "Shared by ": "Imetolewa na ",
@@ -79,9 +79,9 @@ const swahili = {
   "The service could not be reached\. Please try again.": "Huduma haikuweza kufikiwa\. Tafadhali jaribu tena\.",
   "Choose a PNG, JPG, or WEBP picture smaller than 1.5 MB.": "Chagua picha ya PNG, JPG au WEBP yenye ukubwa chini ya MB 1.5.",
   "Profile updated.": "Wasifu umesasishwa.",
-  "Saving your profileΓÇª": "Inahifadhi wasifu wakoΓÇª",
-  "Creating your accountΓÇª": "Inafungua akaunti yakoΓÇª",
-  "Signing inΓÇª": "InaingiaΓÇª",
+  "Saving your profile…": "Inahifadhi wasifu wako…",
+  "Creating your account…": "Inafungua akaunti yako…",
+  "Signing in…": "Inaingia…",
   "Sign in to edit your profile.": "Ingia ili kuhariri wasifu wako.",
   "That email and password did not match an account.": "Barua pepe na nenosiri hilo havilingani na akaunti yoyote.",
   "An account already uses that email. Sign in instead.": "Akaunti nyingine tayari inatumia barua pepe hiyo. Ingia badala yake.",
@@ -138,7 +138,7 @@ const swahili = {
   "Enter your password": "Weka nenosiri lako",
   "Show password": "Onyesha nenosiri",
   "Hide password": "Ficha nenosiri",
-  "Your account is saved in your area. Refreshing wonΓÇÖt sign you out; sessions last up to seven days.": "Akaunti yako imehifadhiwa katika eneo lako. Kusasisha ukurasa hakutakutoa; kipindi cha kuingia hudumu hadi siku saba.",
+  "Your PamojaWay session stays active while signed in.": "Kipindi chako cha PamojaWay hubaki wazi ukiwa umeingia.",
   "Use 7 or more characters. Spaces are allowed.": "Tumia herufi 7 au zaidi. Nafasi zinaruhusiwa.",
   "Enter an email in a format like name@example.com.": "Weka barua pepe katika muundo kama jina@example.com.",
   "Confirm password": "Thibitisha nenosiri",
@@ -150,7 +150,7 @@ const swahili = {
   "Check your inbox and confirm your email before signing in.": "Angalia kikasha chako na uthibitishe barua pepe kabla ya kuingia.",
   "This email still needs verification. Request a new verification link.": "Barua pepe hii bado inahitaji uthibitisho. Omba kiungo kipya cha uthibitishaji.",
   "Send a fresh verification link": "Tuma kiungo kipya cha uthibitishaji",
-  "Sending a verification linkΓÇª": "Inatuma kiungo cha uthibitishajiΓÇª",
+  "Sending a verification link…": "Inatuma kiungo cha uthibitishaji…",
   "If an unverified account uses that email, a fresh link has been sent.": "Ikiwa akaunti ambayo haijathibitishwa inatumia barua pepe hiyo, kiungo kipya kimetumwa.",
   "Email verification is not ready yet. PamojaWay will only create email accounts after its Resend sender is configured.": "Uthibitishaji wa barua pepe haujawekwa. PamojaWay itafungua akaunti baada ya kusanidi mtumaji wa Resend.",
   "Too many verification requests. Wait 15 minutes, then try again.": "Maombi ya uthibitishaji ni mengi sana. Subiri dakika 15 kisha ujaribu tena.",
@@ -197,12 +197,12 @@ const swahili = {
   "Around Kilimani": "Karibu na Kilimani",
   "Places near you": "Maeneo yaliyo karibu nawe",
   "View map": "Tazama ramani",
-  "Sample places only ┬╖ Live map results are not connected yet": "Maeneo ya mfano pekee ┬╖ Matokeo ya ramani ya moja kwa moja bado hayajaunganishwa",
+  "Sample places only · Live map results are not connected yet": "Maeneo ya mfano pekee · Matokeo ya ramani ya moja kwa moja bado hayajaunganishwa",
   "No matches in the sample list yet.": "Bado hakuna yanayolingana kwenye orodha ya mfano.",
   "Live nearby place search is not connected yet.": "Utafutaji wa maeneo ya karibu wa moja kwa moja bado haujaunganishwa.",
   "Opportunity in your community": "Fursa katika jamii yako",
   "Post a job": "Tangaza kazi",
-  "Local job board ┬╖ listings are examples until employers post real openings": "Ubao wa kazi wa eneo hili ┬╖ matangazo ni mifano hadi waajiri waweke nafasi halisi",
+  "Local job board · listings are examples until employers post real openings": "Ubao wa kazi wa eneo hili · matangazo ni mifano hadi waajiri waweke nafasi halisi",
   "Job title or keyword, e.g. mechanic": "Jina la kazi au neno muhimu, mfano fundi magari",
   "Town or area, e.g. Nairobi": "Mji au eneo, mfano Nairobi",
   "Work type": "Aina ya kazi",
@@ -252,7 +252,7 @@ const swahili = {
   "Post review": "Tuma maoni",
   "No reviews yet.": "Bado hakuna maoni.",
   "When signed-in members share a review, it will appear here.": "Mwanachama anapoingia na kutoa maoni, yataonekana hapa\.",
-  "Example listing ┬╖ contact is placeholder": "Tangazo la mfano ┬╖ mawasiliano si halisi",
+  "Example listing · contact is placeholder": "Tangazo la mfano · mawasiliano si halisi",
   "Recently posted": "Imetangazwa hivi karibuni",
   "Shared by ": "Limetolewa na ",
   "Member review, not independently verified": "Maoni ya mwanachama, hayajathibitishwa kwa njia huru",
@@ -299,10 +299,10 @@ const swahili = {
   "Get support": "Pata msaada",
   "Help center": "Kituo cha msaada",
   "For employers": "Kwa waajiri",
-  "Local services ┬╖ Work ┬╖ Community support": "Huduma za karibu ┬╖ Kazi ┬╖ Msaada wa jamii",
+  "Local services · Work · Community support": "Huduma za karibu · Kazi · Msaada wa jamii",
   "Complaints & feature ideas": "Malalamiko na mawazo ya vipengele vipya",
   "Help shape what we build next. Share a complaint, suggestion, or new idea.": "Tusaidie kuamua tutakachojenga baadaye. Tuma malalamiko, pendekezo au wazo jipya.",
-  "Email us Γåù": "Tutumie barua pepe Γåù",
+  "Email us ↗": "Tutumie barua pepe ↗",
   "Email PamojaWay complaints and feature ideas": "Tuma barua pepe kwa PamojaWay kuhusu malalamiko na mawazo ya vipengele vipya",
   "Home": "Nyumbani",
   "Work": "Kazi",
@@ -314,7 +314,7 @@ const swahili = {
   "Try another word or a broader search, like church, cereal shop, or government office.": "Jaribu neno jingine au utafutaji mpana zaidi, kama kanisa, duka la nafaka au ofisi ya serikali.",
   "The local list does not have that place yet.": "Orodha ya eneo hili bado haina mahali hapo.",
   "Add your Maps Demo Key to .env for live Google Places search.": "Weka Maps Demo Key kwenye .env ili kutumia utafutaji wa Google Places wa moja kwa moja.",
-  "Tap ΓÇ£Use my locationΓÇ¥ to find places near you.": "Bonyeza ΓÇ£Tumia eneo languΓÇ¥ ili kutafuta maeneo yaliyo karibu nawe.",
+  "Tap “Use my location” to find places near you.": "Bonyeza “Tumia eneo langu” ili kutafuta maeneo yaliyo karibu nawe.",
   "You can also type a town or area in your search.": "Unaweza pia kuandika jina la mji au eneo kwenye utafutaji.",
   "The local places service is not available.": "Huduma ya kutafuta maeneo ya karibu haipatikani.",
   "The service could not be reached right now.": "Huduma haikuweza kufikiwa kwa sasa.",
@@ -335,20 +335,20 @@ const swahili = {
   "Your device could not find its location. Try again or search by town.": "Kifaa chako hakikuweza kupata eneo lake. Jaribu tena au tafuta kwa jina la mji.",
   "Location took too long. Try again or search by town.": "Kutafuta eneo kumechukua muda mrefu. Jaribu tena au tafuta kwa jina la mji.",
   "Location is unavailable. Search by town or area instead.": "Eneo halipatikani. Tafuta kwa kutumia jina la mji au eneo.",
-  "Finding youΓÇª": "Inatafuta eneo lakoΓÇª",
-  "Loading nearby placesΓÇª": "Inapakia maeneo yaliyo karibuΓÇª",
+  "Finding you…": "Inatafuta eneo lako…",
+  "Loading nearby places…": "Inapakia maeneo yaliyo karibu…",
   "Allow location to search around you": "Ruhusu matumizi ya eneo ili kutafuta karibu nawe",
   "No sample places match those filters": "Hakuna maeneo ya mfano yanayolingana na vichujio hivyo",
   "Searching near your location": "Inatafuta karibu na eneo lako",
   "Add a town or area for closer results": "Ongeza mji au eneo ili kupata matokeo yaliyo karibu zaidi",
   "Google Places found no matches for that search.": "Google Places haikupata matokeo yanayolingana na utafutaji huo.",
-  "Searching local job listingsΓÇª": "Inatafuta matangazo ya kazi ya eneo hiliΓÇª",
+  "Searching local job listings…": "Inatafuta matangazo ya kazi ya eneo hili…",
   "The local reviews service is not available.": "Huduma ya maoni ya eneo hili haipatikani.",
   "Reviews are member-submitted and not independently verified. Sign in to add a rating.": "Maoni hutolewa na wanachama na hayajathibitishwa kwa njia huru. Ingia ili kutoa ukadiriaji.",
   "Share an honest review about work you received. Member reviews are not independently verified.": "Toa maoni ya kweli kuhusu kazi uliyofanyiwa. Maoni ya wanachama hayajathibitishwa kwa njia huru.",
   "Sign in to review": "Ingia ili kutoa maoni",
   "Continue securely with your Google account.": "Endelea kwa usalama ukitumia akaunti yako ya Google.",
-  "Checking your Google accountΓÇª": "Inathibitisha akaunti yako ya GoogleΓÇª",
+  "Checking your Google account…": "Inathibitisha akaunti yako ya Google…",
   "Google sign-in could not load. Check your internet connection.": "Haikuwezekana kupakia huduma ya kuingia kwa Google. Angalia muunganisho wako wa intaneti.",
   "Google sign-in setup is not available right now.": "Mipangilio ya kuingia kwa Google haipatikani kwa sasa.",
   "That email and password did not match an account.": "Barua pepe na nenosiri hilo havilingani na akaunti yoyote.",
@@ -358,11 +358,11 @@ const swahili = {
   "Choose a PNG, JPG, or WEBP picture smaller than 1.5 MB.": "Chagua picha ya PNG, JPG au WEBP yenye ukubwa chini ya MB 1.5.",
   "The picture could not be read.": "Haikuwezekana kusoma picha hiyo.",
   "Profile updated.": "Wasifu umesasishwa.",
-  "Saving your profileΓÇª": "Inahifadhi wasifu wakoΓÇª",
-  "Creating your accountΓÇª": "Inafungua akaunti yakoΓÇª",
-  "Signing inΓÇª": "InaingiaΓÇª",
-  "Posting your reviewΓÇª": "Inatuma maoni yakoΓÇª",
-  "Saving this openingΓÇª": "Inahifadhi tangazo hiliΓÇª",
+  "Saving your profile…": "Inahifadhi wasifu wako…",
+  "Creating your account…": "Inafungua akaunti yako…",
+  "Signing in…": "Inaingia…",
+  "Posting your review…": "Inatuma maoni yako…",
+  "Saving this opening…": "Inahifadhi tangazo hili…",
   "That request could not be completed.": "Haikuwezekana kukamilisha ombi hilo.",
   "Example local garage": "Gereji ya mfano ya eneo hili",
   "Example neighbourhood shop": "Duka la mfano la mtaani",
@@ -373,12 +373,12 @@ const swahili = {
   "House Cleaner": "Msafishaji wa nyumba",
   "Electrical Assistant Apprentice": "Mwanafunzi msaidizi wa umeme",
   "Pay to be agreed": "Malipo yatajadiliwa",
-  "Example only ┬╖ replace with a real employer contact": "Mfano pekee ┬╖ badilisha kwa mawasiliano halisi ya mwajiri",
+  "Example only · replace with a real employer contact": "Mfano pekee · badilisha kwa mawasiliano halisi ya mwajiri",
   "Example listing: service and repair motorcycles. Applicants should have relevant hands-on experience.": "Tangazo la mfano: fanya huduma na ukarabati wa pikipiki. Waombaji wanapaswa kuwa na uzoefu unaofaa wa vitendo.",
   "Example listing: help customers, arrange stock, and keep the shop tidy. Training may be provided.": "Tangazo la mfano: wahudumie wateja, panga bidhaa na hakikisha duka ni safi. Mafunzo yanaweza kutolewa.",
   "Example listing: home cleaning shifts in Nairobi. Agree on duties and pay before accepting work.": "Tangazo la mfano: kazi za zamu za kusafisha nyumba Nairobi. Kubaliana kuhusu majukumu na malipo kabla ya kukubali kazi.",
   "Example listing: assist a qualified electrician and learn through supervised practical work.": "Tangazo la mfano: msaidie fundi umeme aliyehitimu na ujifunze kwa kufanya kazi za vitendo chini ya usimamizi.",
-  "Example listing ┬╖ contact is placeholder": "Tangazo la mfano ┬╖ mawasiliano si halisi",
+  "Example listing · contact is placeholder": "Tangazo la mfano · mawasiliano si halisi",
   "Employer post": "Tangazo la mwajiri",
 };
 const englishBySwahili = Object.fromEntries(Object.entries(swahili).map(([english, kiswahili]) => [kiswahili, english]));
@@ -392,8 +392,8 @@ try {
 
 function t(english) {
   if (currentLanguage !== "sw") return englishBySwahili[english] || english;
-  const distance = english.match(/^(?:(Open today) ┬╖ )?([\d.]+) km away$/);
-  if (distance) return `${distance[1] ? `${t(distance[1])} ┬╖ ` : ""}${distance[2]} km kutoka hapa`;
+  const distance = english.match(/^(?:(Open today) · )?([\d.]+) km away$/);
+  if (distance) return `${distance[1] ? `${t(distance[1])} · ` : ""}${distance[2]} km kutoka hapa`;
   return swahili[english] || english;
 }
 
@@ -419,7 +419,7 @@ function applyLanguage() {
 
   const attributes = {
     placeholder: {
-      "Search for a place, service or helpΓÇª": "Tafuta mahali, huduma au msaadaΓÇª",
+      "Search for a place, service or help…": "Tafuta mahali, huduma au msaada…",
       "Job title or keyword, e.g. mechanic": "Jina la kazi au neno muhimu, mfano fundi magari",
       "Town or area, e.g. Nairobi": "Mji au eneo, mfano Nairobi",
       "e.g. Shop assistant": "mfano msaidizi wa duka",
@@ -463,7 +463,7 @@ function applyLanguage() {
     });
   }
   root.lang = currentLanguage === "sw" ? "sw" : "en";
-  document.title = currentLanguage === "sw" ? "PamojaWay ΓÇö Pamoja, tunashiriki njia" : "PamojaWay ΓÇö Together, we share a path";
+  document.title = currentLanguage === "sw" ? "PamojaWay — Pamoja, tunashiriki njia" : "PamojaWay — Together, we share a path";
   document.querySelector('meta[name="description"]').content = currentLanguage === "sw"
     ? "Pata huduma za karibu, kazi na msaada wa vitendo kwa kutumia PamojaWay."
     : "Find useful local places, services, work and practical guidance with PamojaWay.";
@@ -564,7 +564,7 @@ function createPlaceCard(place) {
 
   const arrow = place.googleMapsUri ? document.createElement("a") : document.createElement("span");
   arrow.className = "place-arrow";
-  arrow.textContent = place.googleMapsUri ? t("Map Γåù") : "Γåù";
+  arrow.textContent = place.googleMapsUri ? t("Map ↗") : "↗";
   if (place.googleMapsUri) {
     arrow.href = place.googleMapsUri;
     arrow.target = "_blank";
@@ -590,7 +590,7 @@ async function updatePlaces() {
     parameters.set("longitude", String(userLocation.longitude));
   }
 
-  resultsStatus.textContent = t("Loading nearby placesΓÇª");
+  resultsStatus.textContent = t("Loading nearby places…");
   emptyState.hidden = true;
 
   try {
@@ -614,7 +614,7 @@ async function updatePlaces() {
       }
     } else if (result.needsLocation) {
       resultsStatus.textContent = t("Allow location to search around you");
-      emptyState.querySelector("strong").textContent = t("Tap ΓÇ£Use my locationΓÇ¥ to find places near you.");
+      emptyState.querySelector("strong").textContent = t("Tap “Use my location” to find places near you.");
       emptyState.querySelector("span").textContent = t("You can also type a town or area in your search.");
       emptyState.hidden = false;
     } else if (places.length === 0) {
@@ -622,7 +622,7 @@ async function updatePlaces() {
       emptyState.querySelector("strong").textContent = t("The local list does not have that place yet.");
       emptyState.querySelector("span").textContent = t("Add your Maps Demo Key to .env for live Google Places search.");
     } else if (!query && !selectedCategory) {
-      resultsStatus.textContent = t("Example places from the local database ┬╖ Live map search is not connected yet");
+      resultsStatus.textContent = t("Example places from the local database · Live map search is not connected yet");
       emptyState.querySelector("strong").textContent = t("No matches in the sample list yet.");
       emptyState.querySelector("span").textContent = t("Live nearby place search is not connected yet.");
     } else {
@@ -674,7 +674,7 @@ locationButton.addEventListener("click", () => {
   }
 
   locationButton.disabled = true;
-  setLocationButtonLabel("Finding youΓÇª");
+  setLocationButtonLabel("Finding you…");
   navigator.geolocation.getCurrentPosition(
     (position) => {
       userLocation = {
@@ -731,7 +731,7 @@ function createJobCard(job) {
 
   const meta = document.createElement("p");
   meta.className = "job-meta";
-  meta.textContent = `${job.location}${job.pay ? ` ┬╖ ${job.sample ? t(job.pay) : job.pay}` : ""}`;
+  meta.textContent = `${job.location}${job.pay ? ` · ${job.sample ? t(job.pay) : job.pay}` : ""}`;
   const description = document.createElement("p");
   description.className = "job-description";
   description.textContent = job.sample ? t(job.description) : job.description;
@@ -739,13 +739,13 @@ function createJobCard(job) {
   footer.className = "job-card-footer";
   const label = document.createElement("span");
   label.className = job.sample ? "job-sample-label" : "job-posted-label";
-  label.textContent = t(job.sample ? "Example listing ┬╖ contact is placeholder" : "Posted in your area");
+  label.textContent = t(job.sample ? "Example listing · contact is placeholder" : "Recently posted");
   footer.append(label);
 
   if (!job.sample) {
     const contactLink = document.createElement("a");
     contactLink.className = "text-button";
-    contactLink.textContent = t("How to apply Γåù");
+    contactLink.textContent = t("How to apply ↗");
     contactLink.href = job.contact.includes("@") ? `mailto:${job.contact}` : `tel:${job.contact.replace(/[^+\d]/g, "")}`;
     footer.append(contactLink);
   }
@@ -755,7 +755,7 @@ function createJobCard(job) {
 
 async function updateJobs() {
   if (!activeUser) return;
-  jobsStatus.textContent = t("Searching local job listingsΓÇª");
+  jobsStatus.textContent = t("Searching local job listings…");
   jobsEmpty.hidden = true;
   const parameters = new URLSearchParams();
   if (jobQueryInput.value.trim()) parameters.set("search", jobQueryInput.value.trim());
@@ -770,8 +770,8 @@ async function updateJobs() {
     jobsEmpty.hidden = jobs.length > 0;
     const realCount = jobs.filter((job) => !job.sample).length;
     jobsStatus.textContent = currentLanguage === "sw"
-      ? `${jobs.length} ${jobs.length === 1 ? "tangazo la kazi" : "matangazo ya kazi"} katika eneo lako ┬╖ ${realCount} ${realCount === 1 ? "tangazo la mwajiri" : "matangazo ya waajiri"} ┬╖ matangazo ya mfano yametiwa alama`
-      : `${jobs.length} ${jobs.length === 1 ? "listing" : "listings"} in your area ┬╖ ${realCount} employer ${realCount === 1 ? "post" : "posts"} ┬╖ examples are marked`;
+      ? `${jobs.length} ${jobs.length === 1 ? "tangazo la kazi" : "matangazo ya kazi"} katika eneo lako · ${realCount} ${realCount === 1 ? "tangazo la mwajiri" : "matangazo ya waajiri"} · matangazo ya mfano yametiwa alama`
+      : `${jobs.length} ${jobs.length === 1 ? "listing" : "listings"} in your area · ${realCount} employer ${realCount === 1 ? "post" : "posts"} · examples are marked`;
   } catch (error) {
     jobList.replaceChildren();
     jobsEmpty.hidden = false;
@@ -802,7 +802,7 @@ jobPostForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submitButton = jobPostForm.querySelector("button[type=submit]");
   submitButton.disabled = true;
-  jobFormFeedback.textContent = t("Saving this openingΓÇª");
+  jobFormFeedback.textContent = t("Saving this opening…");
   const job = Object.fromEntries(new FormData(jobPostForm).entries());
   try {
     const response = await fetch("/api/jobs", {
@@ -992,7 +992,7 @@ function showResendVerificationAction(email) {
   button.className = "text-button review-sign-in";
   button.textContent = t("Send a fresh verification link");
   button.addEventListener("click", async () => {
-    accountFeedback.textContent = t("Sending a verification linkΓÇª");
+    accountFeedback.textContent = t("Sending a verification link…");
     try {
       const result = await postJson("/api/auth/verification/resend", { email });
       accountFeedback.textContent = t(result.message);
@@ -1012,7 +1012,7 @@ accountForm.addEventListener("submit", async (event) => {
   }
   const submit = document.querySelector("#account-submit");
   submit.disabled = true;
-  accountFeedback.textContent = t(accountMode === "signup" ? "Creating your accountΓÇª" : "Signing inΓÇª");
+  accountFeedback.textContent = t(accountMode === "signup" ? "Creating your account…" : "Signing in…");
   const data = Object.fromEntries(new FormData(accountForm).entries());
   try {
     const route = accountMode === "signup" ? "/api/auth/signup" : "/api/auth/login";
@@ -1060,7 +1060,7 @@ document.querySelector("#profile-photo").addEventListener("change", (event) => {
 profileForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const file = document.querySelector("#profile-photo").files?.[0];
-  profileFeedback.textContent = t("Saving your profileΓÇª");
+  profileFeedback.textContent = t("Saving your profile…");
   try {
     const photo = file ? await new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -1070,7 +1070,7 @@ profileForm.addEventListener("submit", async (event) => {
     }) : activeUser.photo;
     const result = await postJson("/api/auth/profile", { name: profileForm.elements.name.value.trim(), photo });
     renderAccount(result.user);
-    profileFeedback.textContent = t("Profile saved in your area.");
+    profileFeedback.textContent = t("Profile saved.");
   } catch (error) {
     profileFeedback.textContent = t(error instanceof TypeError ? "The local server could not be reached." : error.message);
   }
@@ -1095,7 +1095,7 @@ function createReviewCard(review) {
   name.textContent = review.provider;
   const stars = document.createElement("span");
   stars.className = "review-stars";
-  stars.textContent = `${"Γÿà".repeat(review.rating)}${"Γÿå".repeat(5 - review.rating)} ┬╖ ${review.rating}/5`;
+  stars.textContent = `${"★".repeat(review.rating)}${"☆".repeat(5 - review.rating)} · ${review.rating}/5`;
   top.append(name, stars);
   const service = document.createElement("p");
   service.className = "job-meta";
@@ -1105,7 +1105,7 @@ function createReviewCard(review) {
   comment.textContent = review.comment;
   const author = document.createElement("span");
   author.className = "review-author";
-  author.textContent = `${t("Shared by ")}${review.author} ┬╖ ${t("Member review, not independently verified")}`;
+  author.textContent = `${t("Shared by ")}${review.author} · ${t("Member review, not independently verified")}`;
   card.append(top, service, comment, author);
   return card;
 }
@@ -1152,7 +1152,7 @@ reviewForm.addEventListener("submit", async (event) => {
     reviewFeedback.textContent = t("Choose a star rating first.");
     return;
   }
-  reviewFeedback.textContent = t("Posting your reviewΓÇª");
+  reviewFeedback.textContent = t("Posting your review…");
   const review = Object.fromEntries(new FormData(reviewForm).entries());
   review.rating = selectedRating;
   try {
@@ -1190,7 +1190,7 @@ async function configureGoogleSignIn() {
       window.google.accounts.id.initialize({
         client_id: config.googleClientId,
         callback: async ({ credential }) => {
-          setGoogleNote("Checking your Google accountΓÇª");
+          setGoogleNote("Checking your Google account…");
           try {
             const result = await postJson("/api/auth/google", { credential });
             renderAccount(result.user);
