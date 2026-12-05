@@ -82,47 +82,91 @@
     return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "PW";
   }
 
-  function syncDashboardIdentity() {
-    const appName = document.getElementById("profile-name")?.textContent?.trim();
-    const appAvatarSrc = document.getElementById("profile-avatar")?.getAttribute("src")?.trim();
-    const displayName = appName || "Community Member";
-    const initials = getInitials(displayName);
+  function isUserSignedIn() {
+    const memberPanel = document.getElementById("account-member");
+    const nameText = document.getElementById("profile-name")?.textContent?.trim();
+    return Boolean(memberPanel && !memberPanel.hidden && nameText);
+  }
 
+  function syncProfileAndDashboard() {
+    const signedIn = isUserSignedIn();
+    const profileNameText = document.getElementById("profile-name")?.textContent?.trim() || "Community Member";
+    const profileAvatarSrc = document.getElementById("profile-avatar")?.getAttribute("src")?.trim() || "";
+    const initials = getInitials(profileNameText);
+
+    // Header single profile button:
+    // Signed in -> shows profile picture (or initials) and goes to #dashboard
+    // Signed out -> shows profile name ("Profile") and opens sign-in/create account modal
+    const openProfileBtn = document.getElementById("open-profile");
+    const headerAvatar = document.getElementById("header-profile-avatar");
+    const headerLabel = document.getElementById("header-profile-label");
+    const mobileProfileBtn = document.getElementById("mobile-profile");
+
+    if (openProfileBtn) {
+      openProfileBtn.classList.toggle("is-signed-in", signedIn);
+      openProfileBtn.setAttribute(
+        "aria-label",
+        signedIn ? `Open dashboard for ${profileNameText}` : "Profile — Sign in or create account"
+      );
+    }
+
+    if (headerAvatar) {
+      if (signedIn && profileAvatarSrc) {
+        headerAvatar.src = profileAvatarSrc;
+        headerAvatar.hidden = false;
+      } else {
+        headerAvatar.removeAttribute("src");
+        headerAvatar.hidden = true;
+      }
+    }
+
+    if (headerLabel) {
+      headerLabel.textContent = signedIn ? (profileAvatarSrc ? "Dashboard" : initials) : "Profile";
+    }
+
+    if (mobileProfileBtn) {
+      if (signedIn && profileAvatarSrc) {
+        mobileProfileBtn.innerHTML = `<img class="nav-avatar" style="width:20px;height:20px;" src="${escapeHtml(profileAvatarSrc)}" alt="Profile" /><span>Dashboard</span>`;
+      } else if (signedIn) {
+        mobileProfileBtn.innerHTML = `<span class="nav-avatar-fallback" style="width:20px;height:20px;font-size:10px;">${escapeHtml(initials)}</span><span>Dashboard</span>`;
+      } else {
+        mobileProfileBtn.innerHTML = `<span aria-hidden="true">☻</span><span>Profile</span>`;
+      }
+    }
+
+    // Dashboard banner identity
     const dashName = document.getElementById("dash-user-name");
     const dashArea = document.getElementById("dash-area-badge");
-    const areaInput = document.getElementById("dash-area-input");
-
-    const headerImg = document.getElementById("header-avatar-img");
-    const headerInit = document.getElementById("header-avatar-initials");
     const dashImg = document.getElementById("dash-avatar-img");
     const dashInit = document.getElementById("dash-avatar-initials");
-    const mobileImg = document.getElementById("mobile-avatar-img");
-    const mobileInit = document.getElementById("mobile-avatar-initials");
+    const areaInput = document.getElementById("dash-area-input");
 
-    if (dashName) dashName.textContent = displayName;
+    if (dashName) dashName.textContent = profileNameText;
     if (dashArea) dashArea.textContent = meta.area || DEFAULT_META.area;
     if (areaInput && document.activeElement !== areaInput) areaInput.value = meta.area || DEFAULT_META.area;
 
-    [headerInit, dashInit, mobileInit].forEach((el) => {
-      if (el) el.textContent = initials;
-    });
-
-    [
-      [headerImg, headerInit],
-      [dashImg, dashInit],
-      [mobileImg, mobileInit]
-    ].forEach(([img, initEl]) => {
-      if (!img) return;
-      if (appAvatarSrc) {
-        img.src = appAvatarSrc;
-        img.hidden = false;
-        if (initEl) initEl.hidden = true;
+    if (dashInit) {
+      dashInit.textContent = initials;
+      dashInit.hidden = Boolean(profileAvatarSrc);
+    }
+    if (dashImg) {
+      if (profileAvatarSrc) {
+        dashImg.src = profileAvatarSrc;
+        dashImg.hidden = false;
       } else {
-        img.removeAttribute("src");
-        img.hidden = true;
-        if (initEl) initEl.hidden = false;
+        dashImg.removeAttribute("src");
+        dashImg.hidden = true;
       }
-    });
+    }
+  }
+
+  function handleProfileTriggerClick(e) {
+    if (isUserSignedIn()) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    // When not signed in, let app.js open #account-dialog (Sign in / Create account)
   }
 
   function renderStats() {
@@ -132,7 +176,6 @@
     const editedEl = document.getElementById("stat-edited-count");
 
     if (countEl) countEl.textContent = String(reviews.length);
-
     if (avgEl) {
       if (!reviews.length) {
         avgEl.textContent = "0.0 ★";
@@ -141,7 +184,6 @@
         avgEl.textContent = `${(sum / reviews.length).toFixed(1)} ★`;
       }
     }
-
     if (savedEl) savedEl.textContent = String(savedPlaces.length);
     if (editedEl) {
       editedEl.textContent = String(reviews.filter((r) => Boolean(r.edited)).length);
@@ -307,10 +349,17 @@
     if (controls) controls.hidden = tabName !== "reviews";
   }
 
-  function jumpToDashboard(tabName = "reviews") {
-    switchTab(tabName);
-    document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
+  // Capture phase so signed-in users go straight to #dashboard while signed-out users open sign-in/create account
+  document.getElementById("open-profile")?.addEventListener("click", handleProfileTriggerClick, true);
+  document.getElementById("mobile-profile")?.addEventListener("click", handleProfileTriggerClick, true);
+
+  // Account settings link inside dashboard always opens the account dialog
+  document.getElementById("dash-open-account-btn")?.addEventListener("click", () => {
+    const dialog = document.getElementById("account-dialog");
+    if (dialog && typeof dialog.showModal === "function") {
+      dialog.showModal();
+    }
+  });
 
   document.getElementById("my-reviews-list")?.addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-start-edit]");
@@ -391,7 +440,7 @@
     const fb = document.getElementById("dash-area-feedback");
     meta.area = areaInput.value.trim() || DEFAULT_META.area;
     saveJson(STORAGE_KEYS.meta, meta);
-    syncDashboardIdentity();
+    syncProfileAndDashboard();
     if (fb) {
       fb.textContent = "Area saved.";
       setTimeout(() => {
@@ -406,9 +455,6 @@
   document.getElementById("dash-rating-filter")?.addEventListener("change", renderMyReviews);
   document.getElementById("dash-sort-select")?.addEventListener("change", renderMyReviews);
 
-  document.getElementById("dashboard-avatar-btn")?.addEventListener("click", () => jumpToDashboard("reviews"));
-  document.getElementById("mobile-dashboard-btn")?.addEventListener("click", () => jumpToDashboard("reviews"));
-
   document.getElementById("dash-new-review-btn")?.addEventListener("click", () => {
     const form = document.getElementById("review-form");
     if (form) {
@@ -417,11 +463,6 @@
     }
   });
 
-  document.getElementById("dash-open-account-btn")?.addEventListener("click", () => {
-    document.getElementById("open-profile")?.click();
-  });
-
-  // Sync new review form submissions into dashboard automatically
   document.getElementById("review-form")?.addEventListener("submit", () => {
     setTimeout(() => {
       const provider = document.querySelector('#review-form [name="provider"]')?.value?.trim();
@@ -446,17 +487,16 @@
     }, 150);
   });
 
-  // Keep avatar/name in sync when app.js updates #profile-name or #profile-avatar
-  const profileTarget = document.getElementById("account-member");
-  if (profileTarget) {
-    new MutationObserver(syncDashboardIdentity).observe(profileTarget, {
+  const accountSection = document.getElementById("account-dialog");
+  if (accountSection) {
+    new MutationObserver(syncProfileAndDashboard).observe(accountSection, {
       attributes: true,
       childList: true,
       subtree: true
     });
   }
 
-  syncDashboardIdentity();
+  syncProfileAndDashboard();
   renderStats();
   renderMyReviews();
   renderSavedPlaces();
