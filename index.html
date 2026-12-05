@@ -12,6 +12,7 @@
     <meta property="og:description" content="Find useful local places, services, work and practical guidance with PamojaWay.">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
+    <script src="dashboard.js" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -25,6 +26,7 @@
           <a href="#nearby">Local services</a>
           <a href="#work">Find work</a>
           <a href="#reviews">Reviews</a>
+          <a href="#dashboard">Dashboard</a>
           <a href="#guidance">Help</a>
         </nav>
         <div class="header-actions">
@@ -37,6 +39,19 @@
             <button type="button" data-mode="light" aria-pressed="false">Light</button>
             <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
           </div>
+          <button
+            class="avatar-trigger is-active"
+            id="dashboard-avatar-btn"
+            type="button"
+            aria-label="Open your dashboard"
+            title="Go to Dashboard"
+          >
+            <span class="avatar-circle" id="header-avatar-circle">
+              <img id="header-avatar-img" alt="" hidden />
+              <span id="header-avatar-initials">PW</span>
+            </span>
+            <span class="avatar-label">Dashboard</span>
+          </button>
           <button class="sign-in" id="open-profile" type="button">Sign in</button>
         </div>
       </header>
@@ -82,6 +97,121 @@
           </form>
           <div class="review-list" id="review-list" aria-live="polite"></div>
           <div class="empty-state" id="reviews-empty" hidden><strong>No reviews yet.</strong><span>When signed-in members share a review, it will appear here.</span></div>
+        </section>
+
+        <section id="dashboard" class="content-section dashboard-section" aria-labelledby="dashboard-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Your personal space</p>
+              <h2 id="dashboard-heading">Member dashboard</h2>
+            </div>
+            <button class="text-button" type="button" id="dash-open-account-btn">Account settings <span aria-hidden="true">↗</span></button>
+          </div>
+
+          <div class="dashboard-shell">
+            <div class="dashboard-banner">
+              <div class="dashboard-identity">
+                <div class="dashboard-avatar-lg" id="dash-avatar-lg">
+                  <img id="dash-avatar-img" alt="Your profile picture" hidden />
+                  <span id="dash-avatar-initials">PW</span>
+                </div>
+                <div class="dashboard-meta">
+                  <div class="dashboard-badge">
+                    <span>●</span>
+                    <span id="dash-area-badge">Kilimani, Nairobi</span>
+                  </div>
+                  <h3 id="dash-user-name">Community Member</h3>
+                  <p id="dash-user-subtitle">Review your past ratings, edit details, or remove a review anytime.</p>
+                </div>
+              </div>
+
+              <div class="dashboard-banner-actions">
+                <button type="button" class="primary-button" id="dash-new-review-btn">+ Write review</button>
+              </div>
+            </div>
+
+            <div class="dashboard-stats" aria-label="Dashboard summary">
+              <div class="stat-card">
+                <span class="stat-label">My reviews</span>
+                <span class="stat-value" id="stat-review-count">0</span>
+                <span class="stat-sub">Editable &amp; removable</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Average rating</span>
+                <span class="stat-value" id="stat-avg-rating">0.0 ★</span>
+                <span class="stat-sub">From your reviews</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Saved places</span>
+                <span class="stat-value" id="stat-saved-count">0</span>
+                <span class="stat-sub">Bookmarked spots</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Edited posts</span>
+                <span class="stat-value" id="stat-edited-count">0</span>
+                <span class="stat-sub">Updated reviews</span>
+              </div>
+            </div>
+
+            <div class="dashboard-toolbar">
+              <div class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
+                <button type="button" class="dashboard-tab" role="tab" id="tab-my-reviews" aria-selected="true" data-dash-tab="reviews">
+                  My reviews
+                </button>
+                <button type="button" class="dashboard-tab" role="tab" id="tab-saved" aria-selected="false" data-dash-tab="saved">
+                  Saved places
+                </button>
+                <button type="button" class="dashboard-tab" role="tab" id="tab-profile" aria-selected="false" data-dash-tab="profile">
+                  Area preference
+                </button>
+              </div>
+
+              <div class="dashboard-filters" id="dash-review-controls">
+                <label class="visually-hidden" for="dash-rating-filter">Filter by rating</label>
+                <select id="dash-rating-filter">
+                  <option value="all">All ratings</option>
+                  <option value="5">5 stars</option>
+                  <option value="4">4 stars</option>
+                  <option value="low">3 stars or less</option>
+                </select>
+
+                <label class="visually-hidden" for="dash-sort-select">Sort reviews</label>
+                <select id="dash-sort-select">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="highest">Highest rating</option>
+                  <option value="lowest">Lowest rating</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="dashboard-panel" id="panel-reviews" role="tabpanel" aria-labelledby="tab-my-reviews">
+              <div class="my-reviews-grid" id="my-reviews-list"></div>
+              <div class="empty-state" id="my-reviews-empty" hidden>
+                <strong>No reviews in this view yet</strong>
+                <span>Write a review above or change your rating filter.</span>
+              </div>
+            </div>
+
+            <div class="dashboard-panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+              <div class="saved-grid" id="saved-places-list"></div>
+            </div>
+
+            <div class="dashboard-panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+              <form class="profile-prefs-card" id="dash-area-form">
+                <div class="profile-prefs-grid">
+                  <label>
+                    Preferred town or area
+                    <input type="text" id="dash-area-input" placeholder="e.g. Kilimani, Nairobi" required />
+                  </label>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <button type="submit" class="primary-button">Save area</button>
+                  <span class="form-feedback" id="dash-area-feedback"></span>
+                </div>
+              </form>
+            </div>
+          </div>
         </section>
 
         <section id="explore" class="content-section" aria-labelledby="category-heading">
@@ -207,6 +337,7 @@
             <a href="#nearby">Places near you</a>
             <a href="#work">Work opportunities</a>
             <a href="#reviews">Community reviews</a>
+            <a href="#dashboard">Member dashboard</a>
           </div>
           <div class="footer-column">
             <h2>Get support</h2>
@@ -234,8 +365,16 @@
       <a class="mobile-nav-item" href="#explore"><span aria-hidden="true">⌕</span>Explore</a>
       <a class="mobile-nav-item" href="#work"><span aria-hidden="true">↗</span>Work</a>
       <a class="mobile-nav-item" href="#reviews"><span aria-hidden="true">★</span>Reviews</a>
+      <button class="mobile-nav-item" id="mobile-dashboard-btn" type="button">
+        <span class="avatar-circle" style="width:22px;height:22px;font-size:9px;" id="mobile-avatar-circle">
+          <img id="mobile-avatar-img" alt="" hidden />
+          <span id="mobile-avatar-initials">PW</span>
+        </span>
+        <span>Dashboard</span>
+      </button>
       <button class="mobile-nav-item" id="mobile-profile" type="button"><span aria-hidden="true">☻</span>Profile</button>
     </nav>
+
     <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
       <div class="account-panel">
         <div class="account-heading"><div><p class="eyebrow">Your PamojaWay account</p><h2 id="account-title">Sign in or join</h2></div><button type="button" class="text-button" id="close-account" aria-label="Close profile">Close ×</button></div>
