@@ -549,7 +549,7 @@ function createPlaceCard(place) {
   const symbol = document.createElement("div");
   symbol.className = "place-symbol";
   symbol.setAttribute("aria-hidden", "true");
-  symbol.textContent = place.symbol || "ΓÇó";
+  symbol.textContent = place.symbol || "•";
 
   const info = document.createElement("div");
   info.className = "place-info";
@@ -851,7 +851,7 @@ function setGoogleNote(message) {
 function syncAccountLanguage() {
   accountTitle.textContent = t(activeUser ? "Your profile" : "Sign in or join");
   document.querySelector("#open-profile").textContent = t(activeUser ? "Profile" : "Sign in");
-  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true">Γÿ╗</span>${t(activeUser ? "Profile" : "Sign in")}`;
+  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true">👤</span>${t(activeUser ? "Profile" : "Sign in")}`;
   document.querySelector("#account-submit").textContent = t(accountMode === "signup" ? "Create account" : "Sign in");
   accountForm.elements.password.placeholder = t(accountMode === "signup" ? "7 characters or more" : "Enter your password");
   const passwordToggle = document.querySelector("#toggle-password");
@@ -922,7 +922,7 @@ function renderAccount(user) {
   accountMember.hidden = !activeUser;
   accountTitle.textContent = t(activeUser ? "Your profile" : "Sign in or join");
   document.querySelector("#open-profile").textContent = t(activeUser ? "Profile" : "Sign in");
-  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true">Γÿ╗</span>${t(activeUser ? "Profile" : "Sign in")}`;
+  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true">👤</span>${t(activeUser ? "Profile" : "Sign in")}`;
   if (activeUser) {
     document.querySelector("#profile-avatar").src = avatarSource(activeUser);
     document.querySelector("#profile-name").textContent = activeUser.name;
