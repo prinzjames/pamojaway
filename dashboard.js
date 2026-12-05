@@ -2,13 +2,15 @@
   const STORAGE_KEYS = {
     reviews: "pamojaway_dashboard_reviews_v1",
     saved: "pamojaway_dashboard_saved_v1",
-    meta: "pamojaway_dashboard_meta_v1"
+    location: "pamojaway_live_location_v1"
   };
+
+  const DEFAULT_LIVE_AREA = "Kasarani, Nairobi";
 
   const DEFAULT_REVIEWS = [
     {
       id: "rev-101",
-      target: "Kilimani Auto & Diagnostics",
+      target: "Kasarani Auto & Diagnostics",
       service: "Mechanic",
       rating: 5,
       comment: "Clear diagnosis, fair price, and finished ahead of schedule.",
@@ -17,7 +19,7 @@
     },
     {
       id: "rev-102",
-      target: "Kilimani Home & Office Cleaning",
+      target: "Kasarani Home & Office Cleaning",
       service: "Cleaner",
       rating: 4,
       comment: "Thorough cleaning and reliable timing. Very helpful team.",
@@ -27,13 +29,9 @@
   ];
 
   const DEFAULT_SAVED = [
-    { id: "save-1", name: "Kilimani Auto & Diagnostics", category: "Mechanic", area: "Kilimani, Nairobi" },
-    { id: "save-2", name: "Community Cereal & Groceries", category: "Cereal shop", area: "Kilimani, Nairobi" }
+    { id: "save-1", name: "Kasarani Auto & Diagnostics", category: "Mechanic", area: DEFAULT_LIVE_AREA },
+    { id: "save-2", name: "Community Cereal & Groceries", category: "Cereal shop", area: DEFAULT_LIVE_AREA }
   ];
-
-  const DEFAULT_META = {
-    area: "Kilimani, Nairobi"
-  };
 
   function loadJson(key, fallback) {
     try {
@@ -54,7 +52,7 @@
 
   let reviews = loadJson(STORAGE_KEYS.reviews, DEFAULT_REVIEWS);
   let savedPlaces = loadJson(STORAGE_KEYS.saved, DEFAULT_SAVED);
-  let meta = { ...DEFAULT_META, ...loadJson(STORAGE_KEYS.meta, DEFAULT_META) };
+  let liveArea = localStorage.getItem(STORAGE_KEYS.location) || DEFAULT_LIVE_AREA;
   let editingId = null;
   let pendingDeleteId = null;
 
@@ -88,63 +86,127 @@
     return Boolean(memberPanel && !memberPanel.hidden && nameText);
   }
 
+  function openAccountModal(mode = "login") {
+    const dialog = document.getElementById("account-dialog");
+    if (mode === "signup") {
+      document.getElementById("signup-tab")?.click();
+    } else {
+      document.getElementById("login-tab")?.click();
+    }
+    if (dialog && typeof dialog.showModal === "function" && !dialog.open) {
+      dialog.showModal();
+    }
+  }
+
+  function openReviewComposer() {
+    if (!isUserSignedIn()) {
+      openAccountModal("login");
+      return;
+    }
+    const form = document.getElementById("review-form");
+    if (form) {
+      form.hidden = false;
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      const firstInput = form.querySelector('input[name="provider"]');
+      if (firstInput) {
+        setTimeout(() => firstInput.focus(), 220);
+      }
+    }
+  }
+
+  function applyLiveLocationLabel(areaText) {
+    const clean = String(areaText || DEFAULT_LIVE_AREA).trim() || DEFAULT_LIVE_AREA;
+    liveArea = clean;
+    localStorage.setItem(STORAGE_KEYS.location, clean);
+
+    const locLabel = document.getElementById("location-label");
+    if (locLabel) locLabel.textContent = `Live area: ${clean}`;
+
+    const dashBadge = document.getElementById("dash-area-badge");
+    if (dashBadge) dashBadge.textContent = clean;
+
+    const areaInput = document.getElementById("dash-area-input");
+    if (areaInput && document.activeElement !== areaInput) areaInput.value = clean;
+  }
+
+  async function detectLiveLocation() {
+    applyLiveLocationLabel(liveArea);
+    if (!("geolocation" in navigator)) return;
+
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        try {
+          const res = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(latitude)}&lon=${encodeURIComponent(longitude)}`,
+            { headers: { Accept: "application/json" } }
+          );
+          if (res.ok) {
+            const data = await res.json();
+            const addr = data?.address || {};
+            const town = addr.suburb || addr.neighbourhood || addr.city_district || addr.town || addr.city || "";
+            const countyOrCity = addr.city || addr.county || addr.state || "";
+            const formatted = [town, countyOrCity].filter(Boolean).join(", ");
+            if (formatted) {
+              applyLiveLocationLabel(formatted);
+              return;
+            }
+          }
+        } catch {
+          // Keep current live area if reverse geocoding is blocked
+        }
+        applyLiveLocationLabel(`${latitude.toFixed(2)}, ${longitude.toFixed(2)}`);
+      },
+      () => {
+        applyLiveLocationLabel(liveArea || DEFAULT_LIVE_AREA);
+      },
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    );
+  }
+
   function syncProfileAndDashboard() {
     const signedIn = isUserSignedIn();
     const profileNameText = document.getElementById("profile-name")?.textContent?.trim() || "Community Member";
     const profileAvatarSrc = document.getElementById("profile-avatar")?.getAttribute("src")?.trim() || "";
     const initials = getInitials(profileNameText);
 
-    // Header single profile button:
-    // Signed in -> shows profile picture (or initials) and goes to #dashboard
-    // Signed out -> shows profile name ("Profile") and opens sign-in/create account modal
     const openProfileBtn = document.getElementById("open-profile");
-    const headerAvatar = document.getElementById("header-profile-avatar");
-    const headerLabel = document.getElementById("header-profile-label");
     const mobileProfileBtn = document.getElementById("mobile-profile");
 
     if (openProfileBtn) {
-      openProfileBtn.classList.toggle("is-signed-in", signedIn);
-      openProfileBtn.setAttribute(
-        "aria-label",
-        signedIn ? `Open dashboard for ${profileNameText}` : "Profile — Sign in or create account"
-      );
-    }
-
-    if (headerAvatar) {
       if (signedIn && profileAvatarSrc) {
-        headerAvatar.src = profileAvatarSrc;
-        headerAvatar.hidden = false;
+        openProfileBtn.className = "profile-trigger is-photo-only";
+        openProfileBtn.innerHTML = `<img src="${escapeHtml(profileAvatarSrc)}" alt="" />`;
+        openProfileBtn.setAttribute("aria-label", "Go to your dashboard");
+      } else if (signedIn) {
+        openProfileBtn.className = "profile-trigger";
+        openProfileBtn.textContent = profileNameText;
+        openProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else {
-        headerAvatar.removeAttribute("src");
-        headerAvatar.hidden = true;
+        openProfileBtn.className = "profile-trigger";
+        openProfileBtn.textContent = "Profile";
+        openProfileBtn.setAttribute("aria-label", "Profile — Sign in or create account");
       }
-    }
-
-    if (headerLabel) {
-      headerLabel.textContent = signedIn ? (profileAvatarSrc ? "Dashboard" : initials) : "Profile";
     }
 
     if (mobileProfileBtn) {
       if (signedIn && profileAvatarSrc) {
-        mobileProfileBtn.innerHTML = `<img class="nav-avatar" style="width:20px;height:20px;" src="${escapeHtml(profileAvatarSrc)}" alt="Profile" /><span>Dashboard</span>`;
-      } else if (signedIn) {
-        mobileProfileBtn.innerHTML = `<span class="nav-avatar-fallback" style="width:20px;height:20px;font-size:10px;">${escapeHtml(initials)}</span><span>Dashboard</span>`;
+        mobileProfileBtn.className = "mobile-nav-item is-photo-only";
+        mobileProfileBtn.innerHTML = `<img src="${escapeHtml(profileAvatarSrc)}" alt="" />`;
+        mobileProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else {
-        mobileProfileBtn.innerHTML = `<span aria-hidden="true">☻</span><span>Profile</span>`;
+        mobileProfileBtn.className = "mobile-nav-item";
+        mobileProfileBtn.innerHTML = `<span aria-hidden="true">☻</span>Profile`;
+        mobileProfileBtn.setAttribute("aria-label", "Profile");
       }
     }
 
-    // Dashboard banner identity
+    // Dashboard banner: show profile picture cleanly when present, no text inside circle
     const dashName = document.getElementById("dash-user-name");
-    const dashArea = document.getElementById("dash-area-badge");
     const dashImg = document.getElementById("dash-avatar-img");
     const dashInit = document.getElementById("dash-avatar-initials");
-    const areaInput = document.getElementById("dash-area-input");
 
     if (dashName) dashName.textContent = profileNameText;
-    if (dashArea) dashArea.textContent = meta.area || DEFAULT_META.area;
-    if (areaInput && document.activeElement !== areaInput) areaInput.value = meta.area || DEFAULT_META.area;
-
     if (dashInit) {
       dashInit.textContent = initials;
       dashInit.hidden = Boolean(profileAvatarSrc);
@@ -160,13 +222,16 @@
     }
   }
 
-  function handleProfileTriggerClick(e) {
+  function handleProfileClick(e) {
     if (isUserSignedIn()) {
       e.preventDefault();
       e.stopImmediatePropagation();
       document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      openAccountModal("login");
     }
-    // When not signed in, let app.js open #account-dialog (Sign in / Create account)
   }
 
   function renderStats() {
@@ -349,17 +414,15 @@
     if (controls) controls.hidden = tabName !== "reviews";
   }
 
-  // Capture phase so signed-in users go straight to #dashboard while signed-out users open sign-in/create account
-  document.getElementById("open-profile")?.addEventListener("click", handleProfileTriggerClick, true);
-  document.getElementById("mobile-profile")?.addEventListener("click", handleProfileTriggerClick, true);
+  document.getElementById("open-profile")?.addEventListener("click", handleProfileClick, true);
+  document.getElementById("mobile-profile")?.addEventListener("click", handleProfileClick, true);
 
-  // Account settings link inside dashboard always opens the account dialog
   document.getElementById("dash-open-account-btn")?.addEventListener("click", () => {
-    const dialog = document.getElementById("account-dialog");
-    if (dialog && typeof dialog.showModal === "function") {
-      dialog.showModal();
-    }
+    openAccountModal(isUserSignedIn() ? "login" : "login");
   });
+
+  document.getElementById("dash-new-review-btn")?.addEventListener("click", openReviewComposer);
+  document.getElementById("location-button")?.addEventListener("click", detectLiveLocation);
 
   document.getElementById("my-reviews-list")?.addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-start-edit]");
@@ -438,9 +501,7 @@
     e.preventDefault();
     const areaInput = document.getElementById("dash-area-input");
     const fb = document.getElementById("dash-area-feedback");
-    meta.area = areaInput.value.trim() || DEFAULT_META.area;
-    saveJson(STORAGE_KEYS.meta, meta);
-    syncProfileAndDashboard();
+    applyLiveLocationLabel(areaInput.value.trim() || DEFAULT_LIVE_AREA);
     if (fb) {
       fb.textContent = "Area saved.";
       setTimeout(() => {
@@ -454,14 +515,6 @@
   });
   document.getElementById("dash-rating-filter")?.addEventListener("change", renderMyReviews);
   document.getElementById("dash-sort-select")?.addEventListener("change", renderMyReviews);
-
-  document.getElementById("dash-new-review-btn")?.addEventListener("click", () => {
-    const form = document.getElementById("review-form");
-    if (form) {
-      form.hidden = false;
-      form.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-  });
 
   document.getElementById("review-form")?.addEventListener("submit", () => {
     setTimeout(() => {
@@ -496,6 +549,7 @@
     });
   }
 
+  detectLiveLocation();
   syncProfileAndDashboard();
   renderStats();
   renderMyReviews();

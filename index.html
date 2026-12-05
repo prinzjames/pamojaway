@@ -38,11 +38,7 @@
             <button type="button" data-mode="light" aria-pressed="false">Light</button>
             <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
           </div>
-          <!-- Single profile control: shows profile photo + goes to #dashboard when signed in; shows profile name + opens sign-in when signed out -->
-          <button class="profile-trigger" id="open-profile" type="button" aria-label="Profile">
-            <img class="nav-avatar" id="header-profile-avatar" alt="Your profile picture" hidden />
-            <span class="profile-trigger-text" id="header-profile-label">Profile</span>
-          </button>
+          <button class="profile-trigger" id="open-profile" type="button" aria-label="Profile">Profile</button>
         </div>
       </header>
 
@@ -58,7 +54,7 @@
               <input id="search-input" type="search" placeholder="Search for a place, service or help…" autocomplete="off">
               <button type="submit" class="primary-button">Search</button>
             </form>
-            <div class="location-row"><p class="location-note" id="location-note"><span aria-hidden="true">⌖</span><span id="location-label">Sample area: Kilimani, Nairobi</span></p><button class="location-button" type="button" id="location-button">Use my location</button></div>
+            <div class="location-row"><p class="location-note" id="location-note"><span aria-hidden="true">⌖</span><span id="location-label">Live area: Kasarani, Nairobi</span></p><button class="location-button" type="button" id="location-button">Use my location</button></div>
           </div>
           <div class="hero-art" role="img" aria-label="A path through a quiet, rolling landscape">
             <p>A good next step<br>starts close to home.</p>
@@ -102,13 +98,13 @@
             <div class="dashboard-banner">
               <div class="dashboard-identity">
                 <div class="dashboard-avatar-box" id="dash-avatar-box">
-                  <img id="dash-avatar-img" alt="Your profile picture" hidden />
+                  <img id="dash-avatar-img" alt="Member avatar" hidden />
                   <span class="dashboard-avatar-initials" id="dash-avatar-initials">PW</span>
                 </div>
                 <div class="dashboard-meta">
                   <div class="dashboard-badge">
                     <span>●</span>
-                    <span id="dash-area-badge">Kilimani, Nairobi</span>
+                    <span id="dash-area-badge">Kasarani, Nairobi</span>
                   </div>
                   <h3 id="dash-user-name">Community Member</h3>
                   <p id="dash-user-subtitle">View, edit, or delete your posted reviews anytime.</p>
@@ -191,8 +187,8 @@
               <form class="profile-prefs-card" id="dash-area-form">
                 <div class="profile-prefs-grid">
                   <label>
-                    Preferred town or area
-                    <input type="text" id="dash-area-input" placeholder="e.g. Kilimani, Nairobi" required />
+                    Live / preferred area
+                    <input type="text" id="dash-area-input" placeholder="e.g. Kasarani, Nairobi" required />
                   </label>
                 </div>
                 <div style="display:flex;align-items:center;gap:12px;">
@@ -225,7 +221,7 @@
 
         <section id="nearby" class="content-section nearby-section" aria-labelledby="nearby-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">Around Kilimani</p><h2 id="nearby-heading">Places near you</h2></div>
+            <div><p class="eyebrow">Around you</p><h2 id="nearby-heading">Places near you</h2></div>
             <a class="text-button" href="#map">View map <span aria-hidden="true">↗</span></a>
           </div>
           <p class="results-status" id="results-status" aria-live="polite">Sample places only · Live map results are not connected yet</p>
@@ -262,7 +258,7 @@
             <div class="job-form-grid">
               <label>Job title<input name="title" required maxlength="100" placeholder="e.g. Shop assistant"></label>
               <label>Business or employer<input name="employer" required maxlength="100" placeholder="Business name"></label>
-              <label>Town or area<input name="location" required maxlength="100" placeholder="e.g. Kilimani, Nairobi"></label>
+              <label>Town or area<input name="location" required maxlength="100" placeholder="e.g. Kasarani, Nairobi"></label>
               <label>Work type<select name="type" required><option value="">Choose one</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Casual">Casual</option><option value="Contract">Contract</option><option value="Apprenticeship">Apprenticeship</option></select></label>
               <label>Pay (optional)<input name="pay" maxlength="80" placeholder="e.g. KSh 18,000 per month"></label>
               <label>How to apply<input name="contact" required maxlength="160" placeholder="Email address or phone number"></label>
@@ -299,7 +295,7 @@
             </details>
             <details class="guidance-card">
               <summary><span class="guidance-icon" aria-hidden="true">☻</span><span><strong>Set up your profile</strong><small>Create an account and add a picture</small></span></summary>
-              <div class="guidance-answer"><p>Your profile lets you sign in and post reviews. Add a display name and a profile picture in your account panel.</p><div class="guidance-actions"><button type="button" data-help-profile>Open my profile</button></div></div>
+              <div class="guidance-answer"><p>Your profile lets you sign in and post reviews. Add a display name and a photo in your account panel.</p><div class="guidance-actions"><button type="button" data-help-profile>Open my profile</button></div></div>
             </details>
             <details class="guidance-card">
               <summary><span class="guidance-icon" aria-hidden="true">文</span><span><strong>Language and urgent help</strong><small>Know what is connected today</small></span></summary>
@@ -364,7 +360,7 @@
           <div class="account-tabs" role="tablist" aria-label="Account options"><button type="button" role="tab" id="login-tab" aria-selected="true">Sign in</button><button type="button" role="tab" id="signup-tab" aria-selected="false">Create account</button></div>
           <section class="member-benefits" id="member-benefits" hidden aria-labelledby="member-benefits-title">
             <h3 id="member-benefits-title">Join the PamojaWay community</h3>
-            <ul><li>Create a profile with your name and picture</li><li>Rate and review services you have used</li><li>Help neighbors make more informed choices</li></ul>
+            <ul><li>Create a profile with your name and photo</li><li>Rate and review services you have used</li><li>Help neighbors make more informed choices</li></ul>
             <p>Free to join and share helpful feedback with your community.</p>
           </section>
           <form class="account-form" id="account-form">
@@ -381,10 +377,10 @@
           <p class="form-note">Use a strong, unique password for your PamojaWay account rather than reusing your Google password.</p>
         </div>
         <div id="account-member" hidden>
-          <div class="profile-summary"><img id="profile-avatar" alt="Your profile picture"><div><strong id="profile-name"></strong><span id="profile-email"></span></div></div>
+          <div class="profile-summary"><img id="profile-avatar" alt="Member avatar"><div><strong id="profile-name"></strong><span id="profile-email"></span></div></div>
           <form class="account-form" id="profile-form">
             <label>Display name<input name="name" required maxlength="80" autocomplete="name"></label>
-            <label>Profile picture<input name="photo" id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
+            <label>Account photo<input name="photo" id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"></label>
             <p class="account-saved-note">Your PamojaWay session stays active while signed in.</p>
             <button class="primary-button" type="submit">Save profile</button><p class="form-feedback" id="profile-feedback" aria-live="polite"></p>
           </form>
