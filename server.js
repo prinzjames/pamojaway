@@ -398,7 +398,7 @@ function distanceInKilometres(fromLatitude, fromLongitude, toLatitude, toLongitu
   const longitudeDifference = radians(toLongitude - fromLongitude);
   const arc = Math.sin(latitudeDifference / 2) ** 2
     + Math.cos(radians(fromLatitude)) * Math.cos(radians(toLatitude))
-- Math.sin(longitudeDifference / 2) ** 2;
+    * Math.sin(longitudeDifference / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(arc), Math.sqrt(1 - arc));
 }
 
@@ -547,7 +547,13 @@ async function serveFile(requestPath, response) {
   const filePath = path.resolve(projectFolder, relativePath);
   const pathFromProject = path.relative(projectFolder, filePath);
 
-  const allowedFiles = new Set(["index.html", "app.js", "styles.css", "favicon.svg"]);
+  const allowedFiles = new Set([
+    "index.html",
+    "app.js",
+    "styles.css",
+    "favicon.svg",
+    "google45d74cc313c2c32d.html",
+  ]);
   if (!allowedFiles.has(relativePath.replaceAll("\\", "/"))) {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
     response.end("Page not found");
