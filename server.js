@@ -32,6 +32,7 @@ const contentTypes = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 
 function sendJson(response, statusCode, value) {
@@ -553,6 +554,7 @@ async function serveFile(requestPath, response) {
     "styles.css",
     "favicon.svg",
     "google45d74cc313c2c32d.html",
+    "sitemap.xml",
   ]);
   if (!allowedFiles.has(relativePath.replaceAll("\\", "/"))) {
     response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
