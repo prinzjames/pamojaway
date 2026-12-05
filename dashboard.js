@@ -2,7 +2,9 @@
   const STORAGE_KEYS = {
     reviews: "pamojaway_dashboard_reviews_v1",
     saved: "pamojaway_dashboard_saved_v1",
-    location: "pamojaway_live_location_v1"
+    location: "pamojaway_live_location_v1",
+    memberPhoto: "pamojaway_member_photo_v1",
+    memberName: "pamojaway_member_name_v1"
   };
 
   const DEFAULT_LIVE_AREA = "Kasarani, Nairobi";
@@ -46,7 +48,7 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Ignore storage errors
+      // Ignore storage quota errors
     }
   }
 
@@ -80,49 +82,122 @@
     return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "PW";
   }
 
+  function isValidImageSrc(src) {
+    if (!src) return false;
+    const trimmed = src.trim();
+    if (!trimmed) return false;
+    if (trimmed === window.location.href || trimmed.endsWith("/#home") || trimmed.endsWith("/")) {
+      return false;
+    }
+    return (
+      trimmed.startsWith("data:image/") ||
+      trimmed.startsWith("blob:") ||
+      trimmed.startsWith("http://") ||
+      trimmed.startsWith("https://") ||
+      trimmed.startsWith("/")
+    );
+  }
+
   function getActiveAccountInfo() {
     const memberPanel = document.getElementById("account-member");
     const domName = document.getElementById("profile-name")?.textContent?.trim() || "";
     const domAvatar = document.getElementById("profile-avatar");
-    let domAvatarSrc = domAvatar?.getAttribute("src")?.trim() || "";
+    const rawAvatarSrc = domAvatar?.getAttribute("src") || domAvatar?.src || "";
+    const domAvatarValid = isValidImageSrc(rawAvatarSrc) ? rawAvatarSrc.trim() : "";
 
-    // Also check localStorage keys commonly used by app.js if DOM hasn't updated yet
-    let storedName = "";
-    let storedPhoto = "";
-    let storedSignedIn = false;
+    const storedName = localStorage.getItem(STORAGE_KEYS.memberName) || "";
+    const storedPhoto = localStorage.getItem(STORAGE_KEYS.memberPhoto) || "";
+
+    let scannedName = "";
+    let scannedPhoto = "";
+    let scannedSignedIn = false;
 
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i) || "";
-      if (!k.toLowerCase().includes("pamojaway") && !k.toLowerCase().includes("user") && !k.toLowerCase().includes("session")) {
-        continue;
-      }
+      if (Object.values(STORAGE_KEYS).includes(k)) continue;
+      if (!/pamojaway|user|session|auth|account|profile/i.test(k)) continue;
       try {
         const val = JSON.parse(localStorage.getItem(k) || "null");
         if (val && typeof val === "object") {
-          const candidateName = val.name || val.displayName || val.user?.name || val.activeUser?.name || "";
-          const candidatePhoto = val.photo || val.avatar || val.picture || val.photoURL || val.user?.photo || val.activeUser?.photo || "";
-          if (candidateName || candidatePhoto || val.email || val.signedIn) {
-            storedSignedIn = true;
-            if (!storedName && candidateName) storedName = candidateName;
-            if (!storedPhoto && typeof candidatePhoto === "string" && candidatePhoto.trim()) {
-              storedPhoto = candidatePhoto.trim();
+          const cName =
+            val.name ||
+            val.displayName ||
+            val.user?.name ||
+            val.user?.displayName ||
+            val.activeUser?.name ||
+            val.member?.name ||
+            "";
+          const cPhoto =
+            val.photo ||
+            val.avatar ||
+            val.picture ||
+            val.photoURL ||
+            val.image ||
+            val.user?.photo ||
+            val.user?.avatar ||
+            val.user?.picture ||
+            val.activeUser?.photo ||
+            val.activeUser?.avatar ||
+            "";
+          if (cName || cPhoto || val.email || val.signedIn || val.loggedIn) {
+            scannedSignedIn = true;
+            if (!scannedName && typeof cName === "string" && cName.trim()) {
+              scannedName = cName.trim();
+            }
+            if (!scannedPhoto && typeof cPhoto === "string" && isValidImageSrc(cPhoto)) {
+              scannedPhoto = cPhoto.trim();
             }
           }
         }
       } catch {
-        // Ignore non-JSON values
+        // Ignore non-JSON storage entries
       }
     }
 
-    const isVisibleMember = Boolean(memberPanel && !memberPanel.hidden);
-    const signedIn = isVisibleMember || storedSignedIn || Boolean(domName);
-    const name = domName || storedName || "Community Member";
-    const avatarSrc =
-      (domAvatarSrc && domAvatarSrc !== window.location.href && !domAvatarSrc.endsWith("/#home"))
-        ? domAvatarSrc
-        : storedPhoto;
+    const isMemberVisible = Boolean(memberPanel && !memberPanel.hidden);
+    const signedIn = Boolean(isMemberVisible || domName || storedName || scannedSignedIn);
 
-    return { signedIn, name, avatarSrc };
+    const resolvedName = (domName || storedName || scannedName || "Community Member").trim();
+    if (signedIn && resolvedName && resolvedName !== "Community Member") {
+      localStorage.setItem(STORAGE_KEYS.memberName, resolvedName);
+    }
+
+    const resolvedPhoto = domAvatarValid || storedPhoto || scannedPhoto || "";
+    if (signedIn && resolvedPhoto && isValidImageSrc(resolvedPhoto)) {
+      localStorage.setItem(STORAGE_KEYS.memberPhoto, resolvedPhoto);
+    }
+
+    return {
+      signedIn,
+      name: resolvedName,
+      avatarSrc: signedIn ? resolvedPhoto : ""
+    };
+  }
+
+  function readImageFileAsDataUrl(file, callback) {
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const size = 160;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          callback(canvas.toDataURL("image/jpeg", 0.85));
+        } else {
+          callback(String(reader.result || ""));
+        }
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
   }
 
   function openAccountModal(mode = "login") {
@@ -212,67 +287,68 @@
   function syncProfileAndDashboard() {
     const { signedIn, name, avatarSrc } = getActiveAccountInfo();
     const initials = getInitials(name);
+    const hasPhoto = Boolean(signedIn && avatarSrc);
 
     const openProfileBtn = document.getElementById("open-profile");
     const mobileProfileBtn = document.getElementById("mobile-profile");
 
-    // Top header button: picture-only when signed in with a photo; "Profile" when signed out
+    // Top-right button: picture-only when signed in with photo; "Profile" when signed out
     if (openProfileBtn) {
-      if (signedIn && avatarSrc) {
-        openProfileBtn.className = "profile-trigger is-photo-only";
-        openProfileBtn.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="" />`;
+      if (hasPhoto) {
+        const currentImg = openProfileBtn.querySelector("img");
+        if (!currentImg || currentImg.getAttribute("src") !== avatarSrc) {
+          openProfileBtn.className = "profile-trigger is-photo-only";
+          openProfileBtn.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="" />`;
+        }
         openProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else if (signedIn) {
         openProfileBtn.className = "profile-trigger";
-        openProfileBtn.textContent = name;
+        if (openProfileBtn.textContent !== name) openProfileBtn.textContent = name;
         openProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else {
         openProfileBtn.className = "profile-trigger";
-        openProfileBtn.textContent = "Profile";
+        if (openProfileBtn.textContent !== "Profile") openProfileBtn.textContent = "Profile";
         openProfileBtn.setAttribute("aria-label", "Profile — Sign in or create account");
       }
     }
 
-    // Bottom mobile nav: picture-only when signed in with a photo; "Profile" when signed out
+    // Bottom mobile nav: picture-only when signed in with photo; "Profile" when signed out
     if (mobileProfileBtn) {
-      if (signedIn && avatarSrc) {
-        mobileProfileBtn.className = "mobile-nav-item is-photo-only";
-        mobileProfileBtn.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="" />`;
+      if (hasPhoto) {
+        const currentMobileImg = mobileProfileBtn.querySelector("img");
+        if (!currentMobileImg || currentMobileImg.getAttribute("src") !== avatarSrc) {
+          mobileProfileBtn.className = "mobile-nav-item is-photo-only";
+          mobileProfileBtn.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="" />`;
+        }
         mobileProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else {
-        mobileProfileBtn.className = "mobile-nav-item";
-        mobileProfileBtn.innerHTML = `<span aria-hidden="true">☻</span>Profile`;
+        if (mobileProfileBtn.className !== "mobile-nav-item" || mobileProfileBtn.querySelector("img")) {
+          mobileProfileBtn.className = "mobile-nav-item";
+          mobileProfileBtn.innerHTML = `<span aria-hidden="true">☻</span>Profile`;
+        }
         mobileProfileBtn.setAttribute("aria-label", "Profile");
       }
     }
 
-    // Dashboard banner: show photo cleanly without broken image icon or text clipping
+    // Dashboard banner avatar & display name
     const dashName = document.getElementById("dash-user-name");
     const dashImg = document.getElementById("dash-avatar-img");
     const dashInit = document.getElementById("dash-avatar-initials");
 
-    if (dashName) dashName.textContent = name;
+    if (dashName && dashName.textContent !== name) {
+      dashName.textContent = name;
+    }
 
     if (dashImg) {
-      if (signedIn && avatarSrc) {
-        dashImg.onload = () => {
-          if (dashInit) dashInit.hidden = true;
-          dashImg.hidden = false;
-        };
-        dashImg.onerror = () => {
-          dashImg.hidden = true;
-          dashImg.removeAttribute("src");
-          if (dashInit) {
-            dashInit.textContent = initials;
-            dashInit.hidden = false;
-          }
-        };
-        dashImg.src = avatarSrc;
+      if (hasPhoto) {
+        if (dashImg.getAttribute("src") !== avatarSrc) {
+          dashImg.src = avatarSrc;
+        }
         dashImg.hidden = false;
         if (dashInit) dashInit.hidden = true;
       } else {
-        dashImg.removeAttribute("src");
         dashImg.hidden = true;
+        dashImg.removeAttribute("src");
         if (dashInit) {
           dashInit.textContent = initials;
           dashInit.hidden = false;
@@ -482,6 +558,44 @@
   document.getElementById("dash-new-review-btn")?.addEventListener("click", openReviewComposer, true);
   document.getElementById("location-button")?.addEventListener("click", detectLiveLocation);
 
+  // Capture photo file selection and profile save so avatar updates immediately
+  document.getElementById("profile-photo")?.addEventListener("change", (e) => {
+    const file = e.target?.files?.[0];
+    if (!file) return;
+    readImageFileAsDataUrl(file, (dataUrl) => {
+      if (dataUrl) {
+        localStorage.setItem(STORAGE_KEYS.memberPhoto, dataUrl);
+        const profileImg = document.getElementById("profile-avatar");
+        if (profileImg) profileImg.src = dataUrl;
+        syncProfileAndDashboard();
+      }
+    });
+  });
+
+  document.getElementById("profile-form")?.addEventListener("submit", () => {
+    const nameInput = document.querySelector('#profile-form [name="name"]');
+    if (nameInput?.value?.trim()) {
+      localStorage.setItem(STORAGE_KEYS.memberName, nameInput.value.trim());
+    }
+    const file = document.getElementById("profile-photo")?.files?.[0];
+    if (file) {
+      readImageFileAsDataUrl(file, (dataUrl) => {
+        if (dataUrl) {
+          localStorage.setItem(STORAGE_KEYS.memberPhoto, dataUrl);
+        }
+        setTimeout(syncProfileAndDashboard, 100);
+      });
+    } else {
+      setTimeout(syncProfileAndDashboard, 100);
+    }
+  });
+
+  document.getElementById("sign-out")?.addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEYS.memberPhoto);
+    localStorage.removeItem(STORAGE_KEYS.memberName);
+    setTimeout(syncProfileAndDashboard, 100);
+  });
+
   document.getElementById("my-reviews-list")?.addEventListener("click", (e) => {
     const editBtn = e.target.closest("[data-start-edit]");
     if (editBtn) {
@@ -598,20 +712,8 @@
     }, 150);
   });
 
-  // Watch account dialog & profile elements so photo/name updates show immediately in header, mobile nav, and dashboard
-  const accountDialog = document.getElementById("account-dialog");
-  if (accountDialog) {
-    new MutationObserver(syncProfileAndDashboard).observe(accountDialog, {
-      attributes: true,
-      childList: true,
-      subtree: true
-    });
-  }
+  setInterval(syncProfileAndDashboard, 300);
   window.addEventListener("storage", syncProfileAndDashboard);
-  window.addEventListener("load", () => {
-    syncProfileAndDashboard();
-    setTimeout(syncProfileAndDashboard, 250);
-  });
 
   detectLiveLocation();
   syncProfileAndDashboard();
