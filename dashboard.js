@@ -4,7 +4,8 @@
     saved: "pamojaway_dashboard_saved_v1",
     location: "pamojaway_live_location_v1",
     memberPhoto: "pamojaway_member_photo_v1",
-    memberName: "pamojaway_member_name_v1"
+    memberName: "pamojaway_member_name_v1",
+    activeTab: "pamojaway_dashboard_tab_v1"
   };
 
   const DEFAULT_LIVE_AREA = "Kasarani, Nairobi";
@@ -48,13 +49,14 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
-      // Ignore storage quota errors
+      // Ignore storage errors
     }
   }
 
   let reviews = loadJson(STORAGE_KEYS.reviews, DEFAULT_REVIEWS);
   let savedPlaces = loadJson(STORAGE_KEYS.saved, DEFAULT_SAVED);
   let liveArea = localStorage.getItem(STORAGE_KEYS.location) || DEFAULT_LIVE_AREA;
+  let activeTab = localStorage.getItem(STORAGE_KEYS.activeTab) || "reviews";
   let editingId = null;
   let pendingDeleteId = null;
 
@@ -86,7 +88,11 @@
     if (!src) return false;
     const trimmed = src.trim();
     if (!trimmed) return false;
-    if (trimmed === window.location.href || trimmed.endsWith("/#home") || trimmed.endsWith("/")) {
+    if (
+      trimmed === window.location.href ||
+      trimmed === `${window.location.origin}/` ||
+      trimmed.endsWith("/#home")
+    ) {
       return false;
     }
     return (
@@ -98,12 +104,28 @@
     );
   }
 
+  function findAccountPhotoInDom() {
+    const candidates = [
+      document.getElementById("profile-avatar"),
+      ...Array.from(document.querySelectorAll("#account-member img, #account-dialog img"))
+    ].filter(Boolean);
+
+    for (const img of candidates) {
+      const attrSrc = img.getAttribute("src") || "";
+      const propSrc = img.currentSrc || img.src || "";
+      for (const candidate of [attrSrc, propSrc]) {
+        if (isValidImageSrc(candidate)) {
+          return candidate.trim();
+        }
+      }
+    }
+    return "";
+  }
+
   function getActiveAccountInfo() {
     const memberPanel = document.getElementById("account-member");
     const domName = document.getElementById("profile-name")?.textContent?.trim() || "";
-    const domAvatar = document.getElementById("profile-avatar");
-    const rawAvatarSrc = domAvatar?.getAttribute("src") || domAvatar?.src || "";
-    const domAvatarValid = isValidImageSrc(rawAvatarSrc) ? rawAvatarSrc.trim() : "";
+    const domPhoto = findAccountPhotoInDom();
 
     const storedName = localStorage.getItem(STORAGE_KEYS.memberName) || "";
     const storedPhoto = localStorage.getItem(STORAGE_KEYS.memberPhoto) || "";
@@ -150,7 +172,7 @@
           }
         }
       } catch {
-        // Ignore non-JSON storage entries
+        // Ignore non-JSON values
       }
     }
 
@@ -162,7 +184,7 @@
       localStorage.setItem(STORAGE_KEYS.memberName, resolvedName);
     }
 
-    const resolvedPhoto = domAvatarValid || storedPhoto || scannedPhoto || "";
+    const resolvedPhoto = domPhoto || storedPhoto || scannedPhoto || "";
     if (signedIn && resolvedPhoto && isValidImageSrc(resolvedPhoto)) {
       localStorage.setItem(STORAGE_KEYS.memberPhoto, resolvedPhoto);
     }
@@ -292,7 +314,7 @@
     const openProfileBtn = document.getElementById("open-profile");
     const mobileProfileBtn = document.getElementById("mobile-profile");
 
-    // Top-right button: picture-only when signed in with photo; "Profile" when signed out
+    // Top-right button: switches from name/Profile to circular picture when signed in with photo
     if (openProfileBtn) {
       if (hasPhoto) {
         const currentImg = openProfileBtn.querySelector("img");
@@ -535,17 +557,27 @@
   }
 
   function switchTab(tabName) {
+    activeTab = tabName || "reviews";
+    try {
+      localStorage.setItem(STORAGE_KEYS.activeTab, activeTab);
+    } catch {
+      // Ignore storage errors
+    }
+
     document.querySelectorAll(".dashboard-tab").forEach((tab) => {
-      const selected = tab.dataset.dashTab === tabName;
+      const selected = tab.dataset.dashTab === activeTab;
       tab.setAttribute("aria-selected", String(selected));
     });
 
     document.querySelectorAll(".dashboard-panel").forEach((panel) => {
-      panel.hidden = panel.id !== `panel-${tabName}`;
+      panel.hidden = panel.id !== `panel-${activeTab}`;
     });
 
     const controls = document.getElementById("dash-review-controls");
-    if (controls) controls.hidden = tabName !== "reviews";
+    if (controls) controls.hidden = activeTab !== "reviews";
+
+    if (activeTab === "reviews") renderMyReviews();
+    if (activeTab === "saved") renderSavedPlaces();
   }
 
   document.getElementById("open-profile")?.addEventListener("click", handleProfileClick, true);
@@ -558,7 +590,6 @@
   document.getElementById("dash-new-review-btn")?.addEventListener("click", openReviewComposer, true);
   document.getElementById("location-button")?.addEventListener("click", detectLiveLocation);
 
-  // Capture photo file selection and profile save so avatar updates immediately
   document.getElementById("profile-photo")?.addEventListener("change", (e) => {
     const file = e.target?.files?.[0];
     if (!file) return;
@@ -683,8 +714,12 @@
   });
 
   document.querySelectorAll(".dashboard-tab").forEach((tab) => {
-    tab.addEventListener("click", () => switchTab(tab.dataset.dashTab));
+    tab.addEventListener("click", (e) => {
+      e.preventDefault();
+      switchTab(tab.dataset.dashTab);
+    });
   });
+
   document.getElementById("dash-rating-filter")?.addEventListener("change", renderMyReviews);
   document.getElementById("dash-sort-select")?.addEventListener("change", renderMyReviews);
 
@@ -712,12 +747,13 @@
     }, 150);
   });
 
-  setInterval(syncProfileAndDashboard, 300);
+  setInterval(() => {
+    syncProfileAndDashboard();
+  }, 300);
   window.addEventListener("storage", syncProfileAndDashboard);
 
   detectLiveLocation();
   syncProfileAndDashboard();
   renderStats();
-  renderMyReviews();
-  renderSavedPlaces();
+  switchTab(activeTab);
 })();
