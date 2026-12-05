@@ -80,10 +80,49 @@
     return ((parts[0]?.[0] || "") + (parts[1]?.[0] || parts[0]?.[1] || "")).toUpperCase() || "PW";
   }
 
-  function isUserSignedIn() {
+  function getActiveAccountInfo() {
     const memberPanel = document.getElementById("account-member");
-    const nameText = document.getElementById("profile-name")?.textContent?.trim();
-    return Boolean(memberPanel && !memberPanel.hidden && nameText);
+    const domName = document.getElementById("profile-name")?.textContent?.trim() || "";
+    const domAvatar = document.getElementById("profile-avatar");
+    let domAvatarSrc = domAvatar?.getAttribute("src")?.trim() || "";
+
+    // Also check localStorage keys commonly used by app.js if DOM hasn't updated yet
+    let storedName = "";
+    let storedPhoto = "";
+    let storedSignedIn = false;
+
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || "";
+      if (!k.toLowerCase().includes("pamojaway") && !k.toLowerCase().includes("user") && !k.toLowerCase().includes("session")) {
+        continue;
+      }
+      try {
+        const val = JSON.parse(localStorage.getItem(k) || "null");
+        if (val && typeof val === "object") {
+          const candidateName = val.name || val.displayName || val.user?.name || val.activeUser?.name || "";
+          const candidatePhoto = val.photo || val.avatar || val.picture || val.photoURL || val.user?.photo || val.activeUser?.photo || "";
+          if (candidateName || candidatePhoto || val.email || val.signedIn) {
+            storedSignedIn = true;
+            if (!storedName && candidateName) storedName = candidateName;
+            if (!storedPhoto && typeof candidatePhoto === "string" && candidatePhoto.trim()) {
+              storedPhoto = candidatePhoto.trim();
+            }
+          }
+        }
+      } catch {
+        // Ignore non-JSON values
+      }
+    }
+
+    const isVisibleMember = Boolean(memberPanel && !memberPanel.hidden);
+    const signedIn = isVisibleMember || storedSignedIn || Boolean(domName);
+    const name = domName || storedName || "Community Member";
+    const avatarSrc =
+      (domAvatarSrc && domAvatarSrc !== window.location.href && !domAvatarSrc.endsWith("/#home"))
+        ? domAvatarSrc
+        : storedPhoto;
+
+    return { signedIn, name, avatarSrc };
   }
 
   function openAccountModal(mode = "login") {
@@ -98,18 +137,24 @@
     }
   }
 
-  function openReviewComposer() {
-    if (!isUserSignedIn()) {
+  function openReviewComposer(e) {
+    const { signedIn } = getActiveAccountInfo();
+    if (!signedIn) {
+      if (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }
       openAccountModal("login");
       return;
     }
+
     const form = document.getElementById("review-form");
     if (form) {
       form.hidden = false;
       form.scrollIntoView({ behavior: "smooth", block: "center" });
       const firstInput = form.querySelector('input[name="provider"]');
       if (firstInput) {
-        setTimeout(() => firstInput.focus(), 220);
+        setTimeout(() => firstInput.focus(), 200);
       }
     }
   }
@@ -165,22 +210,21 @@
   }
 
   function syncProfileAndDashboard() {
-    const signedIn = isUserSignedIn();
-    const profileNameText = document.getElementById("profile-name")?.textContent?.trim() || "Community Member";
-    const profileAvatarSrc = document.getElementById("profile-avatar")?.getAttribute("src")?.trim() || "";
-    const initials = getInitials(profileNameText);
+    const { signedIn, name, avatarSrc } = getActiveAccountInfo();
+    const initials = getInitials(name);
 
     const openProfileBtn = document.getElementById("open-profile");
     const mobileProfileBtn = document.getElementById("mobile-profile");
 
+    // Top header button: picture-only when signed in with a photo; "Profile" when signed out
     if (openProfileBtn) {
-      if (signedIn && profileAvatarSrc) {
+      if (signedIn && avatarSrc) {
         openProfileBtn.className = "profile-trigger is-photo-only";
-        openProfileBtn.innerHTML = `<img src="${escapeHtml(profileAvatarSrc)}" alt="" />`;
+        openProfileBtn.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="" />`;
         openProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else if (signedIn) {
         openProfileBtn.className = "profile-trigger";
-        openProfileBtn.textContent = profileNameText;
+        openProfileBtn.textContent = name;
         openProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else {
         openProfileBtn.className = "profile-trigger";
@@ -189,10 +233,11 @@
       }
     }
 
+    // Bottom mobile nav: picture-only when signed in with a photo; "Profile" when signed out
     if (mobileProfileBtn) {
-      if (signedIn && profileAvatarSrc) {
+      if (signedIn && avatarSrc) {
         mobileProfileBtn.className = "mobile-nav-item is-photo-only";
-        mobileProfileBtn.innerHTML = `<img src="${escapeHtml(profileAvatarSrc)}" alt="" />`;
+        mobileProfileBtn.innerHTML = `<img src="${escapeHtml(avatarSrc)}" alt="" />`;
         mobileProfileBtn.setAttribute("aria-label", "Go to your dashboard");
       } else {
         mobileProfileBtn.className = "mobile-nav-item";
@@ -201,35 +246,48 @@
       }
     }
 
-    // Dashboard banner: show profile picture cleanly when present, no text inside circle
+    // Dashboard banner: show photo cleanly without broken image icon or text clipping
     const dashName = document.getElementById("dash-user-name");
     const dashImg = document.getElementById("dash-avatar-img");
     const dashInit = document.getElementById("dash-avatar-initials");
 
-    if (dashName) dashName.textContent = profileNameText;
-    if (dashInit) {
-      dashInit.textContent = initials;
-      dashInit.hidden = Boolean(profileAvatarSrc);
-    }
+    if (dashName) dashName.textContent = name;
+
     if (dashImg) {
-      if (profileAvatarSrc) {
-        dashImg.src = profileAvatarSrc;
+      if (signedIn && avatarSrc) {
+        dashImg.onload = () => {
+          if (dashInit) dashInit.hidden = true;
+          dashImg.hidden = false;
+        };
+        dashImg.onerror = () => {
+          dashImg.hidden = true;
+          dashImg.removeAttribute("src");
+          if (dashInit) {
+            dashInit.textContent = initials;
+            dashInit.hidden = false;
+          }
+        };
+        dashImg.src = avatarSrc;
         dashImg.hidden = false;
+        if (dashInit) dashInit.hidden = true;
       } else {
         dashImg.removeAttribute("src");
         dashImg.hidden = true;
+        if (dashInit) {
+          dashInit.textContent = initials;
+          dashInit.hidden = false;
+        }
       }
     }
   }
 
   function handleProfileClick(e) {
-    if (isUserSignedIn()) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
+    const { signedIn } = getActiveAccountInfo();
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (signedIn) {
       document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
-      e.preventDefault();
-      e.stopImmediatePropagation();
       openAccountModal("login");
     }
   }
@@ -418,10 +476,10 @@
   document.getElementById("mobile-profile")?.addEventListener("click", handleProfileClick, true);
 
   document.getElementById("dash-open-account-btn")?.addEventListener("click", () => {
-    openAccountModal(isUserSignedIn() ? "login" : "login");
+    openAccountModal("login");
   });
 
-  document.getElementById("dash-new-review-btn")?.addEventListener("click", openReviewComposer);
+  document.getElementById("dash-new-review-btn")?.addEventListener("click", openReviewComposer, true);
   document.getElementById("location-button")?.addEventListener("click", detectLiveLocation);
 
   document.getElementById("my-reviews-list")?.addEventListener("click", (e) => {
@@ -540,14 +598,20 @@
     }, 150);
   });
 
-  const accountSection = document.getElementById("account-dialog");
-  if (accountSection) {
-    new MutationObserver(syncProfileAndDashboard).observe(accountSection, {
+  // Watch account dialog & profile elements so photo/name updates show immediately in header, mobile nav, and dashboard
+  const accountDialog = document.getElementById("account-dialog");
+  if (accountDialog) {
+    new MutationObserver(syncProfileAndDashboard).observe(accountDialog, {
       attributes: true,
       childList: true,
       subtree: true
     });
   }
+  window.addEventListener("storage", syncProfileAndDashboard);
+  window.addEventListener("load", () => {
+    syncProfileAndDashboard();
+    setTimeout(syncProfileAndDashboard, 250);
+  });
 
   detectLiveLocation();
   syncProfileAndDashboard();

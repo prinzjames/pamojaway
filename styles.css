@@ -97,7 +97,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .theme-switch button { border: 0; border-radius: 6px; padding: 6px 8px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer; }
 .theme-switch button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px var(--shadow); }
 
-/* Single unified profile trigger: text label when signed out, picture-only circle when signed in */
 .profile-trigger {
   display: inline-flex;
   align-items: center;
@@ -241,7 +240,6 @@ h2 { margin-bottom: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.04e
 .review-author { display: block; margin-top: 12px; color: var(--muted); font-size: 11px; }
 .review-sign-in { margin-left: 6px; }
 
-/* Member Dashboard Section */
 .dashboard-section { padding-top: 42px; scroll-margin-top: 18px; }
 .dashboard-shell {
   border: 1px solid var(--line);
@@ -725,7 +723,7 @@ h2 { margin-bottom: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.04e
   .footer-identity { grid-column: 1 / -1; }
   .footer-description { max-width: 350px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 6px; }
-  .mobile-nav { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-around; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+  .mobile-nav { position: fixed; z-index: 5; right: 0; bottom: 0; left: 0; display: flex; justify-content: space-around; align-items: center; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
   .mobile-nav-item { min-width: 54px; display: flex; flex-direction: column; align-items: center; gap: 3px; border: 0; padding: 0; background: transparent; color: var(--muted); font-size: 11px; font-weight: 650; cursor: pointer; }
   .mobile-nav-item span { font-size: 14px; line-height: 1; }
   .mobile-nav-item.is-current { color: var(--ink); }
