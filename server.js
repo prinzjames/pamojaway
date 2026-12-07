@@ -551,6 +551,7 @@ async function serveFile(requestPath, response) {
   const allowedFiles = new Set([
     "index.html",
     "app.js",
+    "dashboard.js",
     "styles.css",
     "favicon.svg",
     "google45d74cc313c2c32d.html",
