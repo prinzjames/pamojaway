@@ -59,7 +59,7 @@ function applySecurityHeaders(response) {
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https://lh3.googleusercontent.com",
     "font-src 'self' data:",
-    "connect-src 'self' https://accounts.google.com",
+    "connect-src 'self' https://accounts.google.com https://ipwho.is https://nominatim.openstreetmap.org",
     "frame-src https://accounts.google.com",
   ].join("; "));
   let httpsDeployment = process.env.NODE_ENV === "production";
@@ -412,7 +412,7 @@ async function searchGooglePlaces({ search, category, latitude, longitude, hasLo
   const endpoint = isTextSearch
     ? "https://places.googleapis.com/v1/places:searchText"
     : "https://places.googleapis.com/v1/places:searchNearby";
-  const circle = hasLocation ? { center: { latitude, longitude }, radius: 5000 } : null;
+  const circle = hasLocation ? { center: { latitude, longitude }, radius: 15000 } : null;
   const body = isTextSearch
     ? {
         textQuery: query,

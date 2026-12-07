@@ -783,7 +783,57 @@ locationButton.addEventListener("click", () => {
   );
 });
 
-updatePlaces();
+
+async function pamojawayReversePlaceName(lat, lon) {
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`, {
+      headers: { "Accept": "application/json" }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const addr = data.address || {};
+      const localPart = addr.suburb || addr.neighbourhood || addr.quarter || addr.town || addr.city || addr.county || "";
+      const broadPart = addr.city || addr.state || addr.county || addr.country || "";
+      if (localPart && broadPart && localPart !== broadPart) return `${localPart}, ${broadPart}`;
+      if (localPart || broadPart) return localPart || broadPart;
+    }
+  } catch {}
+  return null;
+}
+
+async function pamojawayAutoLocateAndSearch() {
+  if (!userLocation) {
+    const gps = await new Promise((resolve) => {
+      if (!navigator.geolocation) return resolve(null);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => resolve({ latitude: pos.coords.latitude, longitude: pos.coords.longitude }),
+        () => resolve(null),
+        { enableHighAccuracy: false, maximumAge: 60000, timeout: 6000 }
+      );
+    });
+
+    if (gps) {
+      userLocation = gps;
+      const placeLabel = await pamojawayReversePlaceName(gps.latitude, gps.longitude);
+      setLocationLabel(placeLabel || "Your location is ready for nearby search");
+    } else {
+      try {
+        const ipRes = await fetch("https://ipwho.is/", { cache: "no-store" });
+        if (ipRes.ok) {
+          const ipData = await ipRes.json();
+          if (ipData && ipData.success !== false && typeof ipData.latitude === "number" && typeof ipData.longitude === "number") {
+            userLocation = { latitude: ipData.latitude, longitude: ipData.longitude };
+            const ipLabel = [ipData.city, ipData.region || ipData.country].filter(Boolean).join(", ");
+            setLocationLabel(ipLabel || "Your location is ready for nearby search");
+          }
+        }
+      } catch {}
+    }
+  }
+  await updatePlaces();
+}
+
+pamojawayAutoLocateAndSearch();
 
 const jobSearchForm = document.querySelector("#job-search-form");
 const jobQueryInput = document.querySelector("#job-query");
