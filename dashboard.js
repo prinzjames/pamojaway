@@ -49,6 +49,22 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch {
+      // Ignore storage quota or private-mode errors
+    }
+  }
+
+  function safeSetStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function safeRemoveStorage(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
       // Ignore storage errors
     }
   }
@@ -76,7 +92,8 @@
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
 
   function getInitials(name) {
@@ -86,8 +103,9 @@
 
   function isValidImageSrc(src) {
     if (!src) return false;
-    const trimmed = src.trim();
+    const trimmed = String(src).trim();
     if (!trimmed) return false;
+    if (/^\s*javascript:/i.test(trimmed)) return false;
     if (
       trimmed === window.location.href ||
       trimmed === `${window.location.origin}/` ||
@@ -96,7 +114,7 @@
       return false;
     }
     return (
-      trimmed.startsWith("data:image/") ||
+      /^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(trimmed) ||
       trimmed.startsWith("blob:") ||
       trimmed.startsWith("http://") ||
       trimmed.startsWith("https://") ||
@@ -181,18 +199,18 @@
 
     const resolvedName = (domName || storedName || scannedName || "Community Member").trim();
     if (signedIn && resolvedName && resolvedName !== "Community Member") {
-      localStorage.setItem(STORAGE_KEYS.memberName, resolvedName);
+      safeSetStorage(STORAGE_KEYS.memberName, resolvedName);
     }
 
     const resolvedPhoto = domPhoto || storedPhoto || scannedPhoto || "";
     if (signedIn && resolvedPhoto && isValidImageSrc(resolvedPhoto)) {
-      localStorage.setItem(STORAGE_KEYS.memberPhoto, resolvedPhoto);
+      safeSetStorage(STORAGE_KEYS.memberPhoto, resolvedPhoto);
     }
 
     return {
       signedIn,
       name: resolvedName,
-      avatarSrc: signedIn ? resolvedPhoto : ""
+      avatarSrc: signedIn && isValidImageSrc(resolvedPhoto) ? resolvedPhoto : ""
     };
   }
 
@@ -259,7 +277,7 @@
   function applyLiveLocationLabel(areaText) {
     const clean = String(areaText || DEFAULT_LIVE_AREA).trim() || DEFAULT_LIVE_AREA;
     liveArea = clean;
-    localStorage.setItem(STORAGE_KEYS.location, clean);
+    safeSetStorage(STORAGE_KEYS.location, clean);
 
     const locLabel = document.getElementById("location-label");
     if (locLabel) locLabel.textContent = `Live area: ${clean}`;
@@ -314,7 +332,6 @@
     const openProfileBtn = document.getElementById("open-profile");
     const mobileProfileBtn = document.getElementById("mobile-profile");
 
-    // Top-right button: switches from name/Profile to circular picture when signed in with photo
     if (openProfileBtn) {
       if (hasPhoto) {
         const currentImg = openProfileBtn.querySelector("img");
@@ -334,7 +351,6 @@
       }
     }
 
-    // Bottom mobile nav: picture-only when signed in with photo; "Profile" when signed out
     if (mobileProfileBtn) {
       if (hasPhoto) {
         const currentMobileImg = mobileProfileBtn.querySelector("img");
@@ -352,7 +368,6 @@
       }
     }
 
-    // Dashboard banner avatar & display name
     const dashName = document.getElementById("dash-user-name");
     const dashImg = document.getElementById("dash-avatar-img");
     const dashInit = document.getElementById("dash-avatar-initials");
@@ -375,6 +390,27 @@
           dashInit.textContent = initials;
           dashInit.hidden = false;
         }
+      }
+    }
+
+    const profileImg = document.getElementById("profile-avatar");
+    const profileInit = document.getElementById("profile-avatar-initials");
+    const removeBtn = document.getElementById("profile-photo-remove");
+
+    if (profileInit) profileInit.textContent = initials;
+    if (profileImg) {
+      if (hasPhoto) {
+        if (profileImg.getAttribute("src") !== avatarSrc) {
+          profileImg.src = avatarSrc;
+        }
+        profileImg.hidden = false;
+        if (profileInit) profileInit.hidden = true;
+        if (removeBtn) removeBtn.hidden = false;
+      } else {
+        profileImg.hidden = true;
+        profileImg.removeAttribute("src");
+        if (profileInit) profileInit.hidden = false;
+        if (removeBtn) removeBtn.hidden = true;
       }
     }
   }
@@ -558,11 +594,7 @@
 
   function switchTab(tabName) {
     activeTab = tabName || "reviews";
-    try {
-      localStorage.setItem(STORAGE_KEYS.activeTab, activeTab);
-    } catch {
-      // Ignore storage errors
-    }
+    safeSetStorage(STORAGE_KEYS.activeTab, activeTab);
 
     document.querySelectorAll(".dashboard-tab").forEach((tab) => {
       const selected = tab.dataset.dashTab === activeTab;
@@ -594,8 +626,8 @@
     const file = e.target?.files?.[0];
     if (!file) return;
     readImageFileAsDataUrl(file, (dataUrl) => {
-      if (dataUrl) {
-        localStorage.setItem(STORAGE_KEYS.memberPhoto, dataUrl);
+      if (dataUrl && isValidImageSrc(dataUrl)) {
+        safeSetStorage(STORAGE_KEYS.memberPhoto, dataUrl);
         const profileImg = document.getElementById("profile-avatar");
         if (profileImg) profileImg.src = dataUrl;
         syncProfileAndDashboard();
@@ -603,16 +635,28 @@
     });
   });
 
+  document.getElementById("profile-photo-remove")?.addEventListener("click", () => {
+    safeRemoveStorage(STORAGE_KEYS.memberPhoto);
+    const photoInput = document.getElementById("profile-photo");
+    if (photoInput) photoInput.value = "";
+    const profileImg = document.getElementById("profile-avatar");
+    if (profileImg) {
+      profileImg.hidden = true;
+      profileImg.removeAttribute("src");
+    }
+    syncProfileAndDashboard();
+  });
+
   document.getElementById("profile-form")?.addEventListener("submit", () => {
     const nameInput = document.querySelector('#profile-form [name="name"]');
     if (nameInput?.value?.trim()) {
-      localStorage.setItem(STORAGE_KEYS.memberName, nameInput.value.trim());
+      safeSetStorage(STORAGE_KEYS.memberName, nameInput.value.trim());
     }
     const file = document.getElementById("profile-photo")?.files?.[0];
     if (file) {
       readImageFileAsDataUrl(file, (dataUrl) => {
-        if (dataUrl) {
-          localStorage.setItem(STORAGE_KEYS.memberPhoto, dataUrl);
+        if (dataUrl && isValidImageSrc(dataUrl)) {
+          safeSetStorage(STORAGE_KEYS.memberPhoto, dataUrl);
         }
         setTimeout(syncProfileAndDashboard, 100);
       });
@@ -622,8 +666,8 @@
   });
 
   document.getElementById("sign-out")?.addEventListener("click", () => {
-    localStorage.removeItem(STORAGE_KEYS.memberPhoto);
-    localStorage.removeItem(STORAGE_KEYS.memberName);
+    safeRemoveStorage(STORAGE_KEYS.memberPhoto);
+    safeRemoveStorage(STORAGE_KEYS.memberName);
     setTimeout(syncProfileAndDashboard, 100);
   });
 
@@ -704,7 +748,7 @@
     e.preventDefault();
     const areaInput = document.getElementById("dash-area-input");
     const fb = document.getElementById("dash-area-feedback");
-    applyLiveLocationLabel(areaInput.value.trim() || DEFAULT_LIVE_AREA);
+    applyLiveLocationLabel(areaInput?.value?.trim() || DEFAULT_LIVE_AREA);
     if (fb) {
       fb.textContent = "Area saved.";
       setTimeout(() => {
