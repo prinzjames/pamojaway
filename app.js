@@ -1,3 +1,26 @@
+window.pamojawayGetUserLocation = function (onSuccess) {
+  const fallback = { latitude: -1.2297, longitude: 36.9125, source: "fallback-nairobi" };
+  if (!navigator.geolocation) {
+    if (typeof onSuccess === "function") onSuccess(fallback);
+    return;
+  }
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      if (typeof onSuccess === "function") {
+        onSuccess({
+          latitude: pos.coords.latitude,
+          longitude: pos.coords.longitude,
+          source: "gps"
+        });
+      }
+    },
+    () => {
+      if (typeof onSuccess === "function") onSuccess(fallback);
+    },
+    { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+  );
+};
+
 const root = document.documentElement;
 const swahili = {
   "Together, we share a path": "Pamoja, tunashiriki njia",
