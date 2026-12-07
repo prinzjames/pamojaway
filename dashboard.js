@@ -1,3 +1,32 @@
+async function formatLocationName(value) {
+  if (!value) return "Kasarani, Nairobi";
+  const str = String(value).trim();
+  const coordMatch = str.match(/^(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)$/);
+  if (!coordMatch) return str;
+  const lat = Number(coordMatch[1]);
+  const lon = Number(coordMatch[2]);
+  const cacheKey = "pamojaway_geo_" + lat.toFixed(2) + "_" + lon.toFixed(2);
+  try {
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) return cached;
+  } catch {}
+  try {
+    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`, {
+      headers: { "Accept": "application/json" }
+    });
+    if (res.ok) {
+      const data = await res.json();
+      const addr = data.address || {};
+      const place = addr.suburb || addr.neighbourhood || addr.quarter || addr.town || addr.city || addr.county || "";
+      const region = addr.city || addr.state || addr.county || "Nairobi";
+      const label = place && place !== region ? `${place}, ${region}` : (place || region || "Kasarani, Nairobi");
+      try { localStorage.setItem(cacheKey, label); } catch {}
+      return label;
+    }
+  } catch {}
+  return "Kasarani, Nairobi";
+}
+
 (() => {
   const STORAGE_KEYS = {
     reviews: "pamojaway_dashboard_reviews_v1",
