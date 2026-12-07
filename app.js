@@ -1,3 +1,63 @@
+window.pamojawayResolveGlobalLocation = async function () {
+  const getGps = () => new Promise((resolve) => {
+    if (!("geolocation" in navigator)) return resolve(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => resolve({
+        latitude: pos.coords.latitude,
+        longitude: pos.coords.longitude,
+        source: "gps"
+      }),
+      () => resolve(null),
+      { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+    );
+  });
+
+  const getIpLocation = async () => {
+    try {
+      const res = await fetch("https://ipwho.is/", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.success !== false && typeof data.latitude === "number" && typeof data.longitude === "number") {
+          const area = [data.city, data.region, data.country].filter(Boolean).join(", ");
+          return {
+            latitude: data.latitude,
+            longitude: data.longitude,
+            label: area || "Current Area",
+            source: "ip"
+          };
+        }
+      }
+    } catch {}
+    return null;
+  };
+
+  const gps = await getGps();
+  if (gps) {
+    let label = `${gps.latitude.toFixed(2)}, ${gps.longitude.toFixed(2)}`;
+    try {
+      const geoRes = await fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(gps.latitude)}&lon=${encodeURIComponent(gps.longitude)}`,
+        { headers: { "Accept": "application/json" } }
+      );
+      if (geoRes.ok) {
+        const g = await geoRes.json();
+        const a = g.address || {};
+        const townOrSuburb = a.suburb || a.neighbourhood || a.town || a.city || a.county || "";
+        const stateOrCountry = a.state || a.county || a.country || "";
+        label = townOrSuburb && stateOrCountry && townOrSuburb !== stateOrCountry
+          ? `${townOrSuburb}, ${stateOrCountry}`
+          : (townOrSuburb || stateOrCountry || label);
+      }
+    } catch {}
+    return { ...gps, label };
+  }
+
+  const ipLoc = await getIpLocation();
+  if (ipLoc) return ipLoc;
+
+  return { latitude: null, longitude: null, label: "Enable location", source: "none" };
+};
+
 window.pamojawayGetUserLocation = function (onSuccess) {
   const fallback = { latitude: -1.2297, longitude: 36.9125, source: "fallback-nairobi" };
   if (!navigator.geolocation) {
