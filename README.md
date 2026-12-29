@@ -1,75 +1,63 @@
-# PamojaWay frontend
+# PamojaWay
 
-A responsive PamojaWay starter with a Node.js server and MongoDB Atlas persistence. The frontend uses plain HTML, CSS, and JavaScript.
+A community web app for finding local services, browsing or posting local jobs, and sharing member reviews. Built with a Node.js backend, MongoDB Atlas, and a plain HTML/CSS/JavaScript frontend.
 
-## Open it
+**Live demo:** https://pamojaway.onrender.com/
 
-1. Install dependencies once with `npm.cmd install` in the VS Code terminal.
-2. Copy `.env.example` to `.env` and add the MongoDB Atlas connection string as `MONGODB_URI`.
-3. Start the app with `node server.js` and leave the terminal open.
-4. Open `http://localhost:3000` in your browser.
-5. To stop the server, return to the terminal and press **Ctrl+C**.
+## Features
 
-## What's included
+- Responsive layout for desktop and mobile with Auto / Light / Dark theme switching
+- English (`EN`) and Kiswahili (`SW`) language toggle *(saved per device)*
+- Local place search with optional live Google Places (New) lookup when location permission is granted
+- Local job board with keyword, area, and work-type filters, plus an employer submission form
+- Member accounts with email verification (Resend) and optional Google sign-in
+- Editable user profiles with photos and member-submitted star reviews (create, edit, delete)
+- Help center linking users to local services, jobs, profiles, and reviews
+- Automatic one-time migration from `data/pamojaway.sqlite` into MongoDB Atlas on first run
 
-- Responsive layouts for desktop, laptop, and phone screens.
-- An Auto / Light / Dark appearance switch. Auto follows the device theme; the selected choice is remembered in the browser.
-- A local server that serves the website and a `/api/places` endpoint.
-- MongoDB Atlas storage for user accounts, jobs, reviews, profiles, sessions, and verification records.
-- UTC creation and update timestamps for user registrations and saved submissions.
-- A one-time import of existing records from `data/pamojaway.sqlite` when Atlas is connected, followed by cloud-only writes.
-- Five starter example place listings and four marked example job posts when those MongoDB collections are empty.
-- Optional live Google Places (New) text and nearby searches when a Maps Demo Key is added to `.env` and location is shared.
-- A work board with keyword, area, and work-type filters, plus a form that saves employer posts to MongoDB.
-- Email-verified password accounts, editable profiles with photos, and member-only star reviews of work.
-- Optional Google sign-in integration, activated with a Google OAuth web client ID.
-- PamojaWay browser-tab icon and a share-preview title/description.
-- An expandable help center that routes people into local place searches, jobs, profiles, and reviews, with clear notes for country-specific or unfinished services.
-- English and Kiswahili interface translations selected from the language menu and remembered on this device.
-- A location button that asks the browser for permission only when the visitor presses it.
-- Google Maps links on live Google Places results.
-- English and Kiswahili as visible language choices; translations are not connected yet.
+## Quick start (local)
 
-## Prototype boundaries
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env` and fill in your values (at minimum `MONGODB_URI`).
+3. Start the server:
+   ```bash
+   node server.js
+   ```
+4. Open `http://localhost:3000`. Press `Ctrl+C` in the terminal to stop the server.
 
-The five entries in `data/places.json` and first four jobs are marked examples, not verified businesses or real openings. New account registrations, profile changes, reviews, and job posts are stored in the configured MongoDB database with timestamps. The migration reads existing SQLite rows once and marks its completion in MongoDB; it does not delete the old file. Search queries and precise location are not saved as user content. Email verification links are single-use and expire after 30 minutes. The free Resend testing sender can deliver only to the address on the Resend account; sending to all new users requires a verified domain. Google sign-in needs a Google OAuth Web client ID in `GOOGLE_OAUTH_CLIENT_ID`; the Maps key is separate. This laptop-only server is not published online. Reviews are member-submitted and not independently verified.
+## Environment variables
 
-## Security and launch readiness
+Keep `.env` out of Git and set production values in your host's environment settings (e.g., Render).
 
-The server now serves only the public page, its JavaScript/CSS, and the favicon. It does not expose project files such as `.env`, source files, the SQLite migration copy, or dependency folders over HTTP. It sends browser security headers, checks the origin on write requests, and limits repeated sign-in attempts per email in the running process. Keep `.env` out of Git and configure production secrets only in the hosting provider's private environment settings.
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB Atlas connection string (uses the `pamojaway` database by default) |
+| `GOOGLE_MAPS_API_KEY` | Optional — enables live Google Places (New) nearby and text search |
+| `GOOGLE_OAUTH_CLIENT_ID` | Optional — Web application OAuth client ID for Google sign-in |
+| `RESEND_API_KEY` | API key for sending account verification emails |
+| `RESEND_FROM_EMAIL` | Sender address (must be a verified domain to email users other than your Resend account) |
+| `APP_BASE_URL` | Base URL for verification links (e.g. `http://localhost:3000` locally) |
 
-These protections are a starter baseline, not a guarantee against hacking. Before accepting real public accounts or job posts, configure MongoDB and production Google OAuth, use a verified email-sending domain, add persistent rate limiting and account recovery, backups, monitoring, moderation and abuse reporting, and review the privacy and data-retention rules for each country served. Never promise a service listing or review is verified unless PamojaWay has actually checked it.
+## Project structure
 
-## Connect MongoDB Atlas
+- `index.html` — main page, account dialog, and help center
+- `styles.css` — layout, themes, and responsive styles
+- `app.js` — search, places, jobs, accounts, profiles, reviews, theme, and language state
+- `dashboard.js` — member dashboard logic and profile/location display
+- `server.js` — Node.js HTTP server and API endpoints (`/api/places`, jobs, auth, reviews)
+- `mongo-database.js` — MongoDB Atlas connection, indexes, CRUD, and one-time SQLite import
+- `database.js` — legacy SQLite module retained for one-time migration
+- `data/places.json` — starter example listings used when collections are empty
+- `data/pamojaway.sqlite` — local only (gitignored), not committed to this repo
+- `favicon.svg`, `sitemap.xml` — site icon and search indexing
 
-Set `MONGODB_URI` to the connection string for the PamojaWay Atlas database user in `.env`, and keep that file private. The app uses the `pamojaway` database by default. Use a dedicated database user limited to read and write access for that database, and allow only the development computer's IP address in Atlas. Do not enable public access from every IP. The free Atlas cluster has a 512 MB storage limit; check the current [Atlas free-cluster limits](https://www.mongodb.com/docs/atlas/reference/free-shared-limitations/).
+## Notes & roadmap
 
-The first server start imports old SQLite records once and creates MongoDB indexes. It preserves account password hashes and existing submitted content, but expires stale verification links and sessions. All new writes go to MongoDB.
-
-## Add your no-billing Maps Demo Key
-
-1. Open the `.env` file in this folder.
-2. Put your key after `GOOGLE_MAPS_API_KEY=` and save the file. Do not put the key in `index.html` or send it in chat.
-3. Restart the local server so it reads the key: press **Ctrl+C**, then run `node server.js` again.
-4. Open the page, press **Use my location**, allow location in the browser, then search or choose a category.
-
-## Turn on Google sign-in
-
-The Google button uses Google Identity Services and requires an OAuth client ID for a web application. In Google Cloud Console, create/select an OAuth client of type **Web application**, add `http://localhost:3000` under Authorized JavaScript origins, and copy its client ID (it is not the Maps API key). Put it after `GOOGLE_OAUTH_CLIENT_ID=` in `.env`, save, and restart `node server.js`. Do not share a client secret or password. Google's [official client ID setup guide](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid) has current console instructions.
-
-The `.env` file is excluded by `.gitignore` so the key is not added to source control.
-
-## Enable verified email sign-up
-
-Password accounts stay inactive until the person opens the one-time verification link delivered after sign-up. For local testing, Resend permits `onboarding@resend.dev` only to the email address on your Resend account. For other recipients, verify a domain you control and use a sender address on that domain. Set `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, and `APP_BASE_URL=http://localhost:3000` in `.env`. Keep the API key private. Marketing and product update emails should be optional, clearly consented to, and include unsubscribe controls; they are separate from account verification.
-
-Files:
-
-- `index.html` — page content, account dialog, and help center
-- `styles.css` — colors, layout, and responsive styling
-- `app.js` — theme and language selection, places search, jobs, accounts, profiles, and reviews
-- `server.js` — local website server plus places and jobs endpoints
-- `mongo-database.js` — connects to MongoDB, migrates existing SQLite records once, and stores application data
-- `database.js` — legacy SQLite module used by the one-time migration source
-- `data/places.json` — starter listing records used to fill a new database
-- `data/pamojaway.sqlite` — existing local records retained as the one-time import source
+- The 5 starter listings in `data/places.json` and the first 4 seeded jobs are sample entries, not verified businesses or active openings.
+- Member reviews are user-submitted and not independently verified.
+- Search queries and precise GPS coordinates are not saved as user content.
+- Verification links are single-use and expire after 30 minutes.
+- Before opening to wide public use: verify a custom sending domain in Resend, restrict MongoDB Atlas IP access, add persistent rate limiting, add password reset/account recovery, and add moderation/reporting tools.
