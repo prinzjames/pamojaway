@@ -425,7 +425,7 @@ const swahili = {
   "Discover local jobs and ways to earn.": "Gundua kazi za karibu na njia za kujipatia kipato.",
   "PamojaWay": "PamojaWay",
   "Together, we share a path.": "Pamoja, tunashiriki njia.",
-  "Founded by Prince James": "Ilianzishwa na Prince James",
+  "A Prijalabs platform": "Jukwaa la Prijalabs",
   "A community platform for finding local services, work opportunities, and practical help.": "Jukwaa la jamii la kutafuta huduma za karibu, fursa za kazi na msaada wa vitendo.",
   "Work opportunities": "Fursa za kazi",
   "Get support": "Pata msaada",
@@ -798,7 +798,7 @@ searchForm.addEventListener("submit", (event) => {
 
 categoryButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    selectedCategory = selectedCategory === button.dataset.category ? "" : button.dataset.category;
+    selectedCategory = selectedCategory === button.dataset.category ? "" : button.dataset.category; if (searchInput) searchInput.value = "";
     categoryButtons.forEach((choice) => {
       choice.setAttribute("aria-pressed", String(choice.dataset.category === selectedCategory));
     });
@@ -1135,7 +1135,7 @@ function renderAccount(user) {
   document.querySelectorAll(".footer-email, .footer-feedback-link").forEach((link) => { link.hidden = !activeUser; });
   document.querySelector("#footer-contact-signin").hidden = Boolean(activeUser);
   if (activeUser) {
-    const contactHref = `mailto:prinzjames009@gmail.com?subject=PamojaWay%20feedback&body=${encodeURIComponent(`PamojaWay account: ${activeUser.email}\n\n`)}`;
+    const contactHref = `mailto:prijalabs@gmail.com?subject=PamojaWay%20feedback&body=${encodeURIComponent(`PamojaWay account: ${activeUser.email}\n\n`)}`;
     document.querySelectorAll(".footer-email, .footer-feedback-link").forEach((link) => { link.href = contactHref; });
   }
   jobsMemberGate.hidden = Boolean(activeUser);
@@ -1454,3 +1454,4 @@ document.querySelector("[data-help-review]").addEventListener("click", () => {
   document.querySelector("#reviews").scrollIntoView({ behavior: "smooth", block: "start" });
   reviewForm.querySelector("[name=provider]").focus({ preventScroll: true });
 });
+

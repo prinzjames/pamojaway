@@ -292,10 +292,16 @@ async function formatLocationName(value) {
       return;
     }
 
+    if (window.PamojaRouter) {
+      window.PamojaRouter.go("reviews");
+    } else if (window.location.hash !== "#/reviews") {
+      window.location.hash = "#/reviews";
+    }
+
     const form = document.getElementById("review-form");
     if (form) {
       form.hidden = false;
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => form.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
       const firstInput = form.querySelector('input[name="provider"]');
       if (firstInput) {
         setTimeout(() => firstInput.focus(), 200);
@@ -451,7 +457,7 @@ async function formatLocationName(value) {
     e.preventDefault();
     e.stopImmediatePropagation();
     if (signedIn) {
-      document.getElementById("dashboard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (window.PamojaRouter) { window.PamojaRouter.go("dashboard"); } else { window.location.hash = "#/dashboard"; }
     } else {
       openAccountModal("login");
     }
@@ -697,6 +703,9 @@ async function formatLocationName(value) {
   });
 
   document.getElementById("sign-out")?.addEventListener("click", () => {
+    if (document.body.dataset.view === "dashboard" && window.PamojaRouter) {
+      setTimeout(() => window.PamojaRouter.go("home"), 120);
+    }
     safeRemoveStorage(STORAGE_KEYS.memberPhoto);
     safeRemoveStorage(STORAGE_KEYS.memberName);
     setTimeout(syncProfileAndDashboard, 100);
@@ -831,4 +840,158 @@ async function formatLocationName(value) {
   syncProfileAndDashboard();
   renderStats();
   switchTab(activeTab);
+})();
+
+/* =========================================================
+   Built-in Multi-View Router & Avatar Fallback
+   (Lives inside dashboard.js so no extra static route is needed)
+   ========================================================= */
+(() => {
+  "use strict";
+
+  const ROUTE_TITLES = {
+    home: "PamojaWay — Together, we share a path",
+    explore: "Explore local services — PamojaWay",
+    work: "Find work — PamojaWay",
+    reviews: "Community reviews — PamojaWay",
+    help: "Help & guidance — PamojaWay",
+    dashboard: "Your dashboard — PamojaWay",
+  };
+
+  function makeFallbackAvatar(name) {
+    const initial = ((name || "P").trim().charAt(0).toUpperCase() || "P").replace(/[^A-Z0-9]/g, "P");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" rx="48" fill="#126b50"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="Arial,sans-serif" font-size="42" fill="#ffffff">${initial}</text></svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+
+  function attachAvatarFallback(img) {
+    if (!img || img.dataset.fallbackWired === "1") return;
+    img.dataset.fallbackWired = "1";
+    img.setAttribute("referrerpolicy", "no-referrer");
+    img.addEventListener("error", () => {
+      if (img.dataset.fallbackApplied === "1") return;
+      img.dataset.fallbackApplied = "1";
+      const nameEl = document.getElementById("profile-name");
+      img.src = makeFallbackAvatar(nameEl?.textContent || img.alt || "P");
+    });
+  }
+
+  // Watch for profile avatar or header avatar failures (e.g. blocked Google photo URLs)
+  function wireAvatars() {
+    attachAvatarFallback(document.getElementById("profile-avatar"));
+    document.querySelectorAll("#open-profile img, #mobile-profile img").forEach(attachAvatarFallback);
+  }
+  wireAvatars();
+  // avatarObserver disabled to prevent profile flicker
+  
+
+  function resolveHash(rawHash) {
+    const clean = (rawHash || "")
+      .replace(/^#\/?/, "")
+      .split("?")[0]
+      .trim()
+      .toLowerCase();
+
+    if (!clean || clean === "home") return { view: "home", scrollTarget: null };
+    if (clean === "explore") return { view: "explore", scrollTarget: null };
+    if (clean === "nearby" || clean === "map") return { view: "explore", scrollTarget: "nearby" };
+    if (clean === "work") return { view: "work", scrollTarget: null };
+    if (clean === "reviews") return { view: "reviews", scrollTarget: null };
+    if (clean === "guidance" || clean === "help") return { view: "help", scrollTarget: null };
+    if (clean === "dashboard") return { view: "dashboard", scrollTarget: null };
+    return { view: "home", scrollTarget: null };
+  }
+
+  function isSignedIn() {
+    const dash = document.getElementById("dashboard");
+    return Boolean(dash && !dash.hidden);
+  }
+
+  function syncActiveNav(view, scrollTarget) {
+    document.querySelectorAll(".main-nav a, .mobile-nav a").forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      const mapped = resolveHash(href);
+      const isActive =
+        (scrollTarget === "nearby" && mapped.scrollTarget === "nearby") ||
+        (scrollTarget !== "nearby" && mapped.view === view && mapped.scrollTarget !== "nearby");
+
+      link.classList.toggle("is-current", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function setView(view, options = {}) {
+    const { updateHash = true, scrollTarget = null } = options;
+
+    if (view === "dashboard" && !isSignedIn()) {
+      setView("home", { updateHash: true });
+      const openBtn = document.getElementById("open-profile");
+      if (openBtn) openBtn.click();
+      return;
+    }
+
+    document.body.dataset.view = view;
+    if (ROUTE_TITLES[view]) document.title = ROUTE_TITLES[view];
+    syncActiveNav(view, scrollTarget);
+
+    const targetHash = scrollTarget === "nearby" ? "#/nearby" : `#/${view}`;
+    if (updateHash && window.location.hash !== targetHash) {
+      history.pushState(null, "", targetHash);
+    }
+
+    if (scrollTarget) {
+      setTimeout(() => {
+        const el = document.getElementById(scrollTarget);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+
+  // Intercept internal hash navigation links
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href === "#") return;
+
+    const { view, scrollTarget } = resolveHash(href);
+    e.preventDefault();
+    setView(view, { updateHash: true, scrollTarget });
+  });
+
+  // Switch to Explore view when submitting a search from the Hero search bar (Enter OR button click)
+  document.addEventListener("submit", (e) => {
+    if (e.target && e.target.id === "search-form") {
+      setTimeout(() => {
+        setView("explore", { updateHash: true, scrollTarget: "nearby" });
+      }, 60);
+    }
+  });
+
+  // Browser Back / Forward support
+  window.addEventListener("hashchange", () => {
+    const { view, scrollTarget } = resolveHash(window.location.hash);
+    setView(view, { updateHash: false, scrollTarget });
+  });
+
+  window.PamojaRouter = {
+    go(view, scrollTarget = null) {
+      setView(view, { updateHash: true, scrollTarget });
+    },
+    current() {
+      return document.body.dataset.view || "home";
+    },
+  };
+
+  // Run initial view selection after auth state syncs
+  const initial = resolveHash(window.location.hash);
+  setTimeout(() => {
+    setView(initial.view, { updateHash: false, scrollTarget: initial.scrollTarget });
+  }, 50);
 })();

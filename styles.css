@@ -778,3 +778,51 @@ h2 { margin-bottom: 0; font-size: 24px; line-height: 1.15; letter-spacing: -.04e
 .pathway-symbol .lucide { width: 18px; height: 18px; }
 .mobile-nav-item .lucide { width: 18px; height: 18px; margin-bottom: 1px; }
 .dashboard-section[hidden] { display: none !important; }
+
+
+/* =========================================================
+   Multi-View App Routing (hide inactive views ONLY so every
+   visible section keeps its original grid/flex/block layout)
+   ========================================================= */
+body[data-view="home"] main > section:not(.hero):not(.pathways),
+body[data-view="explore"] main > section:not(#explore):not(#nearby),
+body[data-view="work"] main > section:not(#work),
+body[data-view="reviews"] main > section:not(#reviews),
+body[data-view="help"] main > section:not(#guidance),
+body[data-view="dashboard"] main > section:not(#dashboard) {
+  display: none !important;
+}
+
+body[data-view] main > section {
+  animation: pmwViewIn 0.22s ease-out;
+}
+
+body[data-view="dashboard"] main > section#dashboard:not([hidden]),
+body[data-view="explore"] main > section#explore,
+body[data-view="work"] main > section#work,
+body[data-view="reviews"] main > section#reviews,
+body[data-view="help"] main > section#guidance {
+  padding-top: 28px;
+  min-height: 58vh;
+}
+
+.main-nav a.is-current {
+  color: var(--ink, #f4f7f5);
+  position: relative;
+}
+
+.main-nav a.is-current::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent, #6ee7a8);
+}
+
+@keyframes pmwViewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
