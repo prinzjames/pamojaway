@@ -357,6 +357,8 @@ async function formatLocationName(value) {
     const { signedIn, name, avatarSrc } = getActiveAccountInfo();
     const initials = getInitials(name);
     const hasPhoto = Boolean(signedIn && avatarSrc);
+    const dashboardSection = document.getElementById("dashboard");
+    if (dashboardSection) dashboardSection.hidden = !signedIn;
 
     const openProfileBtn = document.getElementById("open-profile");
     const mobileProfileBtn = document.getElementById("mobile-profile");
@@ -391,7 +393,7 @@ async function formatLocationName(value) {
       } else {
         if (mobileProfileBtn.className !== "mobile-nav-item" || mobileProfileBtn.querySelector("img")) {
           mobileProfileBtn.className = "mobile-nav-item";
-          mobileProfileBtn.innerHTML = `<span aria-hidden="true">☻</span>Profile`;
+          mobileProfileBtn.innerHTML = `<span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Profile`;
         }
         mobileProfileBtn.setAttribute("aria-label", "Profile");
       }
@@ -609,7 +611,7 @@ async function formatLocationName(value) {
       .map(
         (item) => `
           <div class="place-card">
-            <div class="place-symbol" aria-hidden="true">❖</div>
+            <div class="place-symbol" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg></div>
             <div class="place-info">
               <h3>${escapeHtml(item.name)}</h3>
               <p>${escapeHtml(item.category)} · ${escapeHtml(item.area)}</p>

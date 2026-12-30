@@ -4,8 +4,8 @@
     "name": "Kilimani Fresh Market",
     "category": "Market",
     "description": "Local market · Produce and groceries",
-    "distance": "0.8 km away",
-    "symbol": "⌂",
+    "distance": "Example listing · Kilimani",
+    "icon": "store",
     "keywords": "local produce fruit vegetables food shopping"
   },
   {
@@ -13,8 +13,8 @@
     "name": "Juma Auto Care",
     "category": "Mechanic",
     "description": "Mechanic · Vehicle service",
-    "distance": "Open today · 1.2 km away",
-    "symbol": "⚙",
+    "distance": "Example listing · Open today",
+    "icon": "wrench",
     "keywords": "car repair vehicle mechanic service"
   },
   {
@@ -22,8 +22,8 @@
     "name": "Green Basket",
     "category": "Supermarket",
     "description": "Supermarket · Groceries",
-    "distance": "1.4 km away",
-    "symbol": "▤",
+    "distance": "Example listing",
+    "icon": "shopping-basket",
     "keywords": "shop groceries shopping food"
   },
   {
@@ -31,8 +31,8 @@
     "name": "Kilimani Family Clinic",
     "category": "Clinic",
     "description": "Clinic · Health services",
-    "distance": "1.7 km away",
-    "symbol": "＋",
+    "distance": "Example listing · Kilimani",
+    "icon": "stethoscope",
     "keywords": "doctor health care medical"
   },
   {
@@ -40,8 +40,8 @@
     "name": "Bright Home Cleaners",
     "category": "Cleaner",
     "description": "House cleaner · Home services",
-    "distance": "2.0 km away",
-    "symbol": "✦",
+    "distance": "Example listing",
+    "icon": "sparkles",
     "keywords": "cleaning house home service"
   }
 ]

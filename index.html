@@ -68,25 +68,25 @@
             <h1 id="hero-title">What do you need<br class="desktop-break"> today?</h1>
             <p class="hero-intro">Find helpful answers, trusted local places, services and opportunities in your community.</p>
             <form class="search-form" id="search-form" role="search">
-              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="search-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
               <label class="visually-hidden" for="search-input">Search for a place, service or help</label>
               <input id="search-input" type="search" placeholder="Search for a place, service or help…" autocomplete="off">
               <button type="submit" class="primary-button">Search</button>
             </form>
             <div class="location-row">
-              <p class="location-note" id="location-note"><span aria-hidden="true">⌖</span><span id="location-label">Live area: Kasarani, Nairobi</span></p>
+              <p class="location-note" id="location-note"><span class="inline-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span id="location-label">Area not set</span></p>
               <button class="location-button" type="button" id="location-button">Use my location</button>
             </div>
           </div>
           <div class="hero-art" role="img" aria-label="A path through a quiet, rolling landscape">
-            <p>A good next step<br>starts close to home.</p>
+            <p>Local services,<br>closer to you.</p>
             <span class="art-sun"></span><span class="art-hill art-hill-back"></span><span class="art-hill art-hill-front"></span><span class="art-path"></span>
           </div>
         </section>
 
         <section id="reviews" class="content-section reviews-section" aria-labelledby="reviews-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">Real experiences help everyone</p><h2 id="reviews-heading">Community reviews</h2></div>
+            <div><p class="eyebrow">Reviews</p><h2 id="reviews-heading">Community reviews</h2></div>
           </div>
           <p class="results-status" id="reviews-status" aria-live="polite">Sign in to share a rating for work you received.</p>
           <form class="review-form" id="review-form" hidden>
@@ -112,7 +112,7 @@
           <div class="empty-state" id="reviews-empty" hidden><strong>No reviews yet.</strong><span>When signed-in members share a review, it will appear here.</span></div>
         </section>
 
-        <section id="dashboard" class="content-section dashboard-section" aria-labelledby="dashboard-heading">
+        <section id="dashboard" class="content-section dashboard-section" aria-labelledby="dashboard-heading" hidden>
           <div class="section-heading">
             <div>
               <p class="eyebrow">Your personal space</p>
@@ -229,41 +229,41 @@
 
         <section id="explore" class="content-section" aria-labelledby="category-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">Explore your area</p><h2 id="category-heading">What are you looking for?</h2></div>
+            <div><p class="eyebrow">Categories</p><h2 id="category-heading">Browse services</h2></div>
             <button class="text-button" type="button" id="clear-filter">Browse all <span aria-hidden="true">→</span></button>
           </div>
           <div class="category-grid" role="group" aria-label="Filter places by category">
-            <button class="category-card" type="button" data-category="Market" aria-pressed="false"><span class="category-icon" aria-hidden="true">⌂</span><span>Market</span></button>
-            <button class="category-card" type="button" data-category="Supermarket" aria-pressed="false"><span class="category-icon" aria-hidden="true">▤</span><span>Supermarket</span></button>
-            <button class="category-card" type="button" data-category="Mechanic" aria-pressed="false"><span class="category-icon" aria-hidden="true">⚙</span><span>Mechanic</span></button>
-            <button class="category-card" type="button" data-category="Cleaner" aria-pressed="false"><span class="category-icon" aria-hidden="true">✦</span><span>House cleaner</span></button>
-            <button class="category-card" type="button" data-category="Clinic" aria-pressed="false"><span class="category-icon" aria-hidden="true">＋</span><span>Clinic</span></button>
-            <button class="category-card" type="button" data-category="Cereal shop" aria-pressed="false"><span class="category-icon" aria-hidden="true">▧</span><span>Cereal shop</span></button>
-            <button class="category-card" type="button" data-category="Church" aria-pressed="false"><span class="category-icon" aria-hidden="true">⌂</span><span>Church</span></button>
-            <button class="category-card" type="button" data-category="Mosque" aria-pressed="false"><span class="category-icon" aria-hidden="true">⌂</span><span>Mosque</span></button>
-            <button class="category-card" type="button" data-category="Government office" aria-pressed="false"><span class="category-icon" aria-hidden="true">▣</span><span>Government office</span></button>
-            <button class="category-card" type="button" data-category="Pharmacy" aria-pressed="false"><span class="category-icon" aria-hidden="true">＋</span><span>Pharmacy</span></button>
+            <button class="category-card" type="button" data-category="Market" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/></svg></span><span>Market</span></button>
+            <button class="category-card" type="button" data-category="Supermarket" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></svg></span><span>Supermarket</span></button>
+            <button class="category-card" type="button" data-category="Mechanic" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span>Mechanic</span></button>
+            <button class="category-card" type="button" data-category="Cleaner" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></span><span>House cleaner</span></button>
+            <button class="category-card" type="button" data-category="Clinic" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg></span><span>Clinic</span></button>
+            <button class="category-card" type="button" data-category="Cereal shop" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg></span><span>Cereal shop</span></button>
+            <button class="category-card" type="button" data-category="Church" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/></svg></span><span>Church</span></button>
+            <button class="category-card" type="button" data-category="Mosque" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span><span>Mosque</span></button>
+            <button class="category-card" type="button" data-category="Government office" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span>Government office</span></button>
+            <button class="category-card" type="button" data-category="Pharmacy" aria-pressed="false"><span class="category-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span><span>Pharmacy</span></button>
           </div>
         </section>
 
         <section id="nearby" class="content-section nearby-section" aria-labelledby="nearby-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">Around you</p><h2 id="nearby-heading">Places near you</h2></div>
+            <div><p class="eyebrow">Nearby</p><h2 id="nearby-heading">Places near you</h2></div>
             <a class="text-button" href="#map">View map <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="results-status" id="results-status" aria-live="polite">Sample places only · Live map results are not connected yet</p>
+          <p class="results-status" id="results-status" aria-live="polite">Example listings · Tap Use my location for live search</p>
           <div class="place-grid" id="place-grid" aria-live="polite"></div>
           <div class="empty-state" id="empty-state" hidden><strong>No matches in the sample list yet.</strong><span>Live nearby place search is not connected yet.</span></div>
         </section>
 
         <section id="work" class="content-section work-section" aria-labelledby="work-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">Opportunity in your community</p><h2 id="work-heading">Find work</h2></div>
+            <div><p class="eyebrow">Local jobs</p><h2 id="work-heading">Find work</h2></div>
             <button class="text-button" id="show-job-form" type="button">Post a job <span aria-hidden="true">＋</span></button>
           </div>
           <div class="jobs-member-gate" id="jobs-member-gate">
             <h3>Join to find or post work</h3>
-            <p>Create a free account or sign in to search openings and post a job. Email alerts for matching jobs are planned for a later version.</p>
+            <p>Create a free account or sign in to search openings and post a job.</p>
             <div class="jobs-gate-actions">
               <button class="primary-button" id="jobs-join-button" type="button">Create account</button>
               <button class="text-button" id="jobs-signin-button" type="button">Sign in</button>
@@ -313,12 +313,12 @@
 
         <section id="guidance" class="content-section guidance-section" aria-labelledby="guidance-heading">
           <div class="section-heading">
-            <div><p class="eyebrow">A clear next step</p><h2 id="guidance-heading">Need a hand with something?</h2></div>
+            <div><p class="eyebrow">Help</p><h2 id="guidance-heading">Need help?</h2></div>
           </div>
           <p class="guidance-intro">Choose a topic to see how PamojaWay can help you get started.</p>
           <div class="guidance-grid">
             <details class="guidance-card">
-              <summary><span class="guidance-icon" aria-hidden="true">⌖</span><span><strong>Find a nearby place or service</strong><small>Markets, mechanics, clinics and more</small></span></summary>
+              <summary><span class="guidance-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span><span><strong>Find a nearby place or service</strong><small>Markets, mechanics, clinics and more</small></span></summary>
               <div class="guidance-answer">
                 <p>Search for what you need, then share your location for closer results. You can open a result in Google Maps for directions.</p>
                 <div class="guidance-actions">
@@ -330,9 +330,9 @@
               </div>
             </details>
             <details class="guidance-card">
-              <summary><span class="guidance-icon" aria-hidden="true">↗</span><span><strong>Look for work or workers</strong><small>Search openings or share a job</small></span></summary>
+              <summary><span class="guidance-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><strong>Look for work or workers</strong><small>Search openings or share a job</small></span></summary>
               <div class="guidance-answer">
-                <p>Search openings or share a job. An account is required. Email alerts for suitable matches are planned for a later version.</p>
+                <p>Create an account or sign in to browse local openings or post a job.</p>
                 <div class="guidance-actions">
                   <button type="button" data-help-jobs="">Browse jobs</button>
                   <button type="button" data-help-jobs="mechanic">Look for mechanic work</button>
@@ -341,7 +341,7 @@
               </div>
             </details>
             <details class="guidance-card">
-              <summary><span class="guidance-icon" aria-hidden="true">▣</span><span><strong>Find a government office or bursary help</strong><small>Start with a nearby official office</small></span></summary>
+              <summary><span class="guidance-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><span><strong>Find a government office or bursary help</strong><small>Start with a nearby official office</small></span></summary>
               <div class="guidance-answer">
                 <p>Search for a government office or bursary office near your area. Bursary rules and deadlines depend on your country and local authority, so confirm requirements through the official office or government website.</p>
                 <div class="guidance-actions">
@@ -352,21 +352,21 @@
               </div>
             </details>
             <details class="guidance-card">
-              <summary><span class="guidance-icon" aria-hidden="true">★</span><span><strong>Review work you received</strong><small>Share a rating with the community</small></span></summary>
+              <summary><span class="guidance-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span><span><strong>Review work you received</strong><small>Share a rating with the community</small></span></summary>
               <div class="guidance-answer">
                 <p>Sign in, choose one to five stars, and describe your experience respectfully. Reviews are member-submitted and are not independently verified.</p>
                 <div class="guidance-actions"><button type="button" data-help-review>Go to community reviews</button></div>
               </div>
             </details>
             <details class="guidance-card">
-              <summary><span class="guidance-icon" aria-hidden="true">☻</span><span><strong>Set up your profile</strong><small>Create an account and add a picture</small></span></summary>
+              <summary><span class="guidance-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/></svg></span><span><strong>Set up your profile</strong><small>Create an account and add a picture</small></span></summary>
               <div class="guidance-answer">
                 <p>Your profile lets you sign in and post reviews. Add a display name and a photo in your account panel.</p>
                 <div class="guidance-actions"><button type="button" data-help-profile>Open my profile</button></div>
               </div>
             </details>
             <details class="guidance-card">
-              <summary><span class="guidance-icon" aria-hidden="true">文</span><span><strong>Language and urgent help</strong><small>Know what is connected today</small></span></summary>
+              <summary><span class="guidance-icon" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></span><span><strong>Language and urgent help</strong><small>Know what is connected today</small></span></summary>
               <div class="guidance-answer">
                 <p>Choose English or Kiswahili from the language menu. For an emergency, contact the emergency services available in your country. PamojaWay does not yet have a verified country-by-country emergency directory.</p>
               </div>
@@ -375,8 +375,8 @@
         </section>
 
         <section class="pathways" aria-label="More ways PamojaWay can help">
-          <a class="pathway-card" href="#guidance"><span class="pathway-symbol" aria-hidden="true">✧</span><span><strong>Need a hand with something?</strong><small>Simple, useful guidance for your next step.</small></span><span class="pathway-arrow" aria-hidden="true">→</span></a>
-          <a class="pathway-card" href="#work"><span class="pathway-symbol" aria-hidden="true">↗</span><span><strong>Looking for work?</strong><small>Discover local jobs and ways to earn.</small></span><span class="pathway-arrow" aria-hidden="true">→</span></a>
+          <a class="pathway-card" href="#guidance"><span class="pathway-symbol" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span><strong>Need help?</strong><small>Guides for search, jobs, and reviews.</small></span><span class="pathway-arrow" aria-hidden="true">→</span></a>
+          <a class="pathway-card" href="#work"><span class="pathway-symbol" aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><span><strong>Looking for work?</strong><small>Discover local jobs and ways to earn.</small></span><span class="pathway-arrow" aria-hidden="true">→</span></a>
         </section>
       </main>
 
@@ -416,11 +416,11 @@
     </div>
 
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <a class="mobile-nav-item is-current" href="#home"><span aria-hidden="true">⌂</span>Home</a>
-      <a class="mobile-nav-item" href="#explore"><span aria-hidden="true">⌕</span>Explore</a>
-      <a class="mobile-nav-item" href="#work"><span aria-hidden="true">↗</span>Work</a>
-      <a class="mobile-nav-item" href="#reviews"><span aria-hidden="true">★</span>Reviews</a>
-      <button class="mobile-nav-item" id="mobile-profile" type="button"><span aria-hidden="true">☻</span>Profile</button>
+      <a class="mobile-nav-item is-current" href="#home"><span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Home</a>
+      <a class="mobile-nav-item" href="#explore"><span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>Explore</a>
+      <a class="mobile-nav-item" href="#work"><span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span>Work</a>
+      <a class="mobile-nav-item" href="#reviews"><span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></span>Reviews</a>
+      <button class="mobile-nav-item" id="mobile-profile" type="button"><span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Profile</button>
     </nav>
 
     <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">

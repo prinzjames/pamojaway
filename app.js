@@ -82,7 +82,56 @@ window.pamojawayGetUserLocation = function (onSuccess) {
 };
 
 const root = document.documentElement;
+
+const PW_ICONS = {
+  "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  "store": '<path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"/>',
+  "shopping-basket": '<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+  "wrench": '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  "sparkles": '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>',
+  "stethoscope": '<path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/>',
+  "wheat": '<path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>',
+  "church": '<path d="M10 9h4"/><path d="M12 7v5"/><path d="M14 22v-4a2 2 0 0 0-4 0v4"/><path d="M18 22V5.618a1 1 0 0 0-.553-.894l-4.553-2.277a2 2 0 0 0-1.788 0L6.553 4.724A1 1 0 0 0 6 5.618V22"/><path d="m18 7 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.618a1 1 0 0 1 .553-.894L6 7"/>',
+  "landmark": '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  "building-2": '<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  "pill": '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+  "briefcase": '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  "star": '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/>',
+  "user-circle": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>',
+  "languages": '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+  "help-circle": '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+  "home": '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  "user": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  "bookmark": '<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'
+};
+function iconSvg(name) {
+  const inner = PW_ICONS[name] || PW_ICONS["map-pin"];
+  return `<svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+}
+function refreshIcons() {
+  document.querySelectorAll("i[data-lucide]").forEach((el) => {
+    const name = el.getAttribute("data-lucide");
+    el.outerHTML = iconSvg(name);
+  });
+}
+
 const swahili = {
+  "Area not set": "Eneo halijawekwa",
+  "Example listing · Kilimani": "Orodha ya mfano · Kilimani",
+  "Example listing · Open today": "Orodha ya mfano · Wazi leo",
+  "Example listing": "Orodha ya mfano",
+  "Example listings · Tap Use my location for live search": "Mifano ya maeneo · Bonyeza Tumia eneo langu kwa utafutaji wa moja kwa moja",
+  "Local services,": "Huduma za karibu,",
+  "closer to you.": "karibu nawe.",
+  "Categories": "Aina za huduma",
+  "Browse services": "Vinjari huduma",
+  "Local jobs": "Kazi za karibu",
+  "Need help?": "Unahitaji msaada?",
+  "Guides for search, jobs, and reviews.": "Mwongozo wa utafutaji, kazi na maoni.",
+  "Create a free account or sign in to search openings and post a job.": "Fungua akaunti ya bure au ingia ili kutafuta nafasi na kutangaza kazi.",
+  "Create an account or sign in to browse local openings or post a job.": "Fungua akaunti au ingia ili kuona kazi za karibu au kutangaza kazi.",
+
   "Together, we share a path": "Pamoja, tunashiriki njia",
   "What do you need": "Unahitaji nini",
   "today?": "leo?",
@@ -159,7 +208,7 @@ const swahili = {
   "Member review, not independently verified": "Maoni ya mwanachama, hayajathibitishwa kwa njia huru",
   "Use a strong, unique password for your PamojaWay account rather than reusing your Google password.": "Tumia nenosiri imara na la kipekee kwa akaunti yako ya PamojaWay badala ya kutumia nenosiri la Google.",
   "Continue securely with your Google account.": "Endelea kwa usalama ukitumia akaunti yako ya Google.",
-  "The service could not be reached\. Please try again.": "Huduma haikuweza kufikiwa\. Tafadhali jaribu tena\.",
+  "The service could not be reached. Please try again.": "Huduma haikuweza kufikiwa. Tafadhali jaribu tena.",
   "Choose a PNG, JPG, or WEBP picture smaller than 1.5 MB.": "Chagua picha ya PNG, JPG au WEBP yenye ukubwa chini ya MB 1.5.",
   "Profile updated.": "Wasifu umesasishwa.",
   "Saving your profile…": "Inahifadhi wasifu wako…",
@@ -256,7 +305,7 @@ const swahili = {
   "Free to join and share helpful feedback with your community.": "Kujiunga ni bure na kushiriki maoni yenye manufaa na jamii yako.",
   "Save profile": "Hifadhi wasifu",
   "Sign out": "Toka",
-  "Close ├ù": "Funga ├ù",
+  "Close ×": "Funga ×",
   "Close profile": "Funga wasifu",
   "Sign in or join": "Ingia au jiunge",
   "Sign in": "Ingia",
@@ -313,7 +362,7 @@ const swahili = {
   "Email address or phone number": "Barua pepe au nambari ya simu",
   "Job details": "Maelezo ya kazi",
   "Responsibilities, requirements, and how to apply": "Majukumu, mahitaji na jinsi ya kutuma ombi",
-  "Check job details carefully before posting so community members have clear, accurate information.": "Kagua maelezo ya kazi kwa makini kabla ya kutangaza ili wanajamii wapate taarifa zilizo wazi na sahihi\.",
+  "Check job details carefully before posting so community members have clear, accurate information.": "Kagua maelezo ya kazi kwa makini kabla ya kutangaza ili wanajamii wapate taarifa zilizo wazi na sahihi.",
   "Save job opening": "Hifadhi tangazo la kazi",
   "Real experiences help everyone": "Uzoefu halisi huwasaidia wote",
   "Community reviews": "Maoni ya jamii",
@@ -334,7 +383,7 @@ const swahili = {
   "Share a fair, helpful description of your experience": "Eleza uzoefu wako kwa haki na kwa manufaa",
   "Post review": "Tuma maoni",
   "No reviews yet.": "Bado hakuna maoni.",
-  "When signed-in members share a review, it will appear here.": "Mwanachama anapoingia na kutoa maoni, yataonekana hapa\.",
+  "When signed-in members share a review, it will appear here.": "Mwanachama anapoingia na kutoa maoni, yataonekana hapa.",
   "Example listing · contact is placeholder": "Tangazo la mfano · mawasiliano si halisi",
   "Recently posted": "Imetangazwa hivi karibuni",
   "Shared by ": "Limetolewa na ",
@@ -611,7 +660,7 @@ const resultsStatus = document.querySelector("#results-status");
 const emptyState = document.querySelector("#empty-state");
 const locationButton = document.querySelector("#location-button");
 const locationLabel = document.querySelector("#location-label");
-let locationLabelKey = "Sample area: Kilimani, Nairobi";
+let locationLabelKey = "Area not set";
 let locationButtonLabelKey = "Use my location";
 function setLocationLabel(message) {
   locationLabelKey = message;
@@ -629,10 +678,24 @@ function createPlaceCard(place) {
   const card = document.createElement("article");
   card.className = "place-card";
 
+  const iconByCategory = {
+    Market: "store",
+    Supermarket: "shopping-basket",
+    Mechanic: "wrench",
+    Cleaner: "sparkles",
+    Clinic: "stethoscope",
+    "Cereal shop": "wheat",
+    Church: "church",
+    Mosque: "landmark",
+    "Government office": "building-2",
+    Pharmacy: "pill",
+  };
   const symbol = document.createElement("div");
   symbol.className = "place-symbol";
   symbol.setAttribute("aria-hidden", "true");
-  symbol.textContent = place.symbol || "•";
+  const iconEl = document.createElement("i");
+  iconEl.dataset.lucide = place.icon || iconByCategory[place.category] || "map-pin";
+  symbol.append(iconEl);
 
   const info = document.createElement("div");
   info.className = "place-info";
@@ -682,6 +745,7 @@ async function updatePlaces() {
     if (!response.ok) throw new Error(result.error || "The places search could not be completed.");
     const places = Array.isArray(result.places) ? result.places : [];
     placeGrid.replaceChildren(...places.map(createPlaceCard));
+    refreshIcons();
     emptyState.hidden = places.length > 0;
 
     if (result.source === "google-places") {
@@ -833,6 +897,8 @@ async function pamojawayAutoLocateAndSearch() {
   await updatePlaces();
 }
 
+refreshIcons();
+document.addEventListener("DOMContentLoaded", refreshIcons);
 pamojawayAutoLocateAndSearch();
 
 const jobSearchForm = document.querySelector("#job-search-form");
@@ -984,7 +1050,8 @@ function setGoogleNote(message) {
 function syncAccountLanguage() {
   accountTitle.textContent = t(activeUser ? "Your profile" : "Sign in or join");
   document.querySelector("#open-profile").textContent = t(activeUser ? "Profile" : "Sign in");
-  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true">👤</span>${t(activeUser ? "Profile" : "Sign in")}`;
+  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>${t(activeUser ? "Profile" : "Sign in")}`;
+  refreshIcons();
   document.querySelector("#account-submit").textContent = t(accountMode === "signup" ? "Create account" : "Sign in");
   accountForm.elements.password.placeholder = t(accountMode === "signup" ? "7 characters or more" : "Enter your password");
   const passwordToggle = document.querySelector("#toggle-password");
@@ -1055,7 +1122,8 @@ function renderAccount(user) {
   accountMember.hidden = !activeUser;
   accountTitle.textContent = t(activeUser ? "Your profile" : "Sign in or join");
   document.querySelector("#open-profile").textContent = t(activeUser ? "Profile" : "Sign in");
-  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true">👤</span>${t(activeUser ? "Profile" : "Sign in")}`;
+  document.querySelector("#mobile-profile").innerHTML = `<span aria-hidden="true"><svg class="lucide" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>${t(activeUser ? "Profile" : "Sign in")}`;
+  refreshIcons();
   if (activeUser) {
     document.querySelector("#profile-avatar").src = avatarSource(activeUser);
     document.querySelector("#profile-name").textContent = activeUser.name;
@@ -1386,4 +1454,3 @@ document.querySelector("[data-help-review]").addEventListener("click", () => {
   document.querySelector("#reviews").scrollIntoView({ behavior: "smooth", block: "start" });
   reviewForm.querySelector("[name=provider]").focus({ preventScroll: true });
 });
-
